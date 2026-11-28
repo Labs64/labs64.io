@@ -47,6 +47,7 @@
 /* status badge (rendered by module-status.html) */
 .L64M .NL_status { background: none; border: 0; padding: 0; border-radius: 0; text-transform: none; letter-spacing: 0; font: 500 12px var(--mono); color: var(--mut); display: inline-flex; align-items: center; gap: 7px; }
 .L64M .NL_status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #1F9D63; flex: none; }
+.L64M .NL_status--ga::before { background: #0B4A2C; }
 .L64M .NL_status--alpha::before { background: #D98A00; }
 .L64M .NL_status--planned::before, .L64M .NL_status--exploring::before { background: none; border: 1.5px dashed #9A8C82; }
 
@@ -521,10 +522,11 @@ button.L64M_pod { cursor: pointer; font-family: var(--mono); }
 .L64M .L64M_area .NL_status { grid-area: st; }
 .L64M .L64M_area .adj a { background: var(--cream); border-style: dashed; }
 .L64M .L64M_area .adjtag { grid-area: st; font: 500 11px var(--mono); color: var(--mut); }
-.L64M .L64M_road { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; max-width: 1080px; margin: 0 auto; position: relative; padding-top: 34px; }
-.L64M .L64M_road::before { content: ""; position: absolute; left: 11%; right: 11%; top: 12px; border-top: 3px dashed #E7CDB8; }
+.L64M .L64M_road { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; max-width: 1080px; margin: 0 auto; position: relative; padding-top: 34px; }
+.L64M .L64M_road::before { content: ""; position: absolute; left: 9%; right: 9%; top: 12px; border-top: 3px dashed #E7CDB8; }
 .L64M .L64M_road .st { position: relative; text-align: left; }
 .L64M .L64M_road .node { position: absolute; top: -34px; left: 0; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 4px solid #1F9D63; }
+.L64M .L64M_road .st--ga .node { border-color: #0B4A2C; background: #0B4A2C; }
 .L64M .L64M_road .st--alpha .node { border-color: #D98A00; }
 .L64M .L64M_road .st--planned .node, .L64M .L64M_road .st--exploring .node { border-color: #9A8C82; border-style: dashed; }
 .L64M .L64M_road h3 { font-size: 20px; font-weight: 500; color: var(--umber); margin-bottom: 4px; }

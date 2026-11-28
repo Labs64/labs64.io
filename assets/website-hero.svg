@@ -1,6 +1,6 @@
 <svg viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg" width="1200" height="640" role="img" aria-labelledby="t d">
 <title id="t">Labs64.IO Website</title>
-<desc id="d">The Labs64.IO Ecosystem at the centre with modules orbiting by maturity: AuditFlow and Auth Gateway in beta, Checkout, Payment Gateway and Customer Portal in alpha, Invoicing and AI &amp; MCP Gateway further out.</desc>
+<desc id="d">The Labs64.IO Ecosystem at the centre with modules orbiting by maturity: AuditFlow and Auth Gateway generally available, Payment Gateway and Reporting in beta, Checkout and Customer Portal in alpha, Invoicing and AI &amp; MCP Gateway further out.</desc>
 <defs>
 <radialGradient id="hg1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E14817" stop-opacity=".45"/><stop offset="1" stop-color="#E14817" stop-opacity="0"/></radialGradient>
 <radialGradient id="hg2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2951C" stop-opacity=".22"/><stop offset="1" stop-color="#F2951C" stop-opacity="0"/></radialGradient>
@@ -24,7 +24,75 @@
 <text x="64" y="156" class="sans" font-size="48" font-weight="700" fill="#F8EDE5" letter-spacing="-1.4">The home of the ecosystem.</text>
 <text x="64" y="212" class="sans" font-size="48" font-weight="700" fill="#E14817" letter-spacing="-1.4">Positioning here. Docs elsewhere.</text>
 <text x="1136" y="212" class="mono" font-size="14" fill="#F8EDE5" fill-opacity="0.6" text-anchor="end">Jekyll  ·  modules.yml  ·  llms.txt</text>
-<path id="ho0" d="M630,410 a150,50 0 1,0 300,0 a150,50 0 1,0 -300,0" fill="none" stroke="#F8EDE5" stroke-opacity="0.22" stroke-width="1.5" /><text x="938" y="414" class="mono" font-size="11" fill="#87888A">beta</text><path id="ho1" d="M520,410 a260,90 0 1,0 520,0 a260,90 0 1,0 -520,0" fill="none" stroke="#F8EDE5" stroke-opacity="0.18" stroke-width="1.5" /><text x="1048" y="414" class="mono" font-size="11" fill="#87888A">alpha</text><path id="ho2" d="M430,410 a350,124 0 1,0 700,0 a350,124 0 1,0 -700,0" fill="none" stroke="#F8EDE5" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="3 7"/><text x="1138" y="414" class="mono" font-size="11" fill="#87888A">planned · exploring</text><circle cx="780" cy="410" r="84" fill="#E14817" opacity=".18" filter="url(#hglow)"/><circle cx="780" cy="410" r="56" fill="#E14817"/><text x="780" y="409" class="sans" font-size="16" font-weight="700" fill="#F8EDE5" text-anchor="middle">Labs64.IO</text><text x="780" y="426" class="sans" font-size="13" font-weight="500" fill="#F8EDE5" text-anchor="middle">Ecosystem</text><g><animateMotion dur="30s" begin="0s" repeatCount="indefinite"><mpath href="#ho0"/></animateMotion><circle r="9" fill="#E14817" stroke="#F8EDE5" stroke-width="2" /><text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="1">AuditFlow</text></g><g><animateMotion dur="30s" begin="-15s" repeatCount="indefinite"><mpath href="#ho0"/></animateMotion><circle r="9" fill="#E14817" stroke="#F8EDE5" stroke-width="2" /><text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="1">Auth Gateway</text></g><g><animateMotion dur="48s" begin="0s" repeatCount="indefinite"><mpath href="#ho1"/></animateMotion><circle r="8" fill="#F2951C" stroke="#F2951C" stroke-width="2" /><text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="1">Checkout</text></g><g><animateMotion dur="48s" begin="-16s" repeatCount="indefinite"><mpath href="#ho1"/></animateMotion><circle r="8" fill="#F2951C" stroke="#F2951C" stroke-width="2" /><text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="1">Payment Gateway</text></g><g><animateMotion dur="48s" begin="-32s" repeatCount="indefinite"><mpath href="#ho1"/></animateMotion><circle r="8" fill="#F2951C" stroke="#F2951C" stroke-width="2" /><text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="1">Customer Portal</text></g><g><animateMotion dur="70s" begin="-10s" repeatCount="indefinite"><mpath href="#ho2"/></animateMotion><circle r="7" fill="#170A05" stroke="#87888A" stroke-width="2" stroke-dasharray="2 3"/><text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="0.6">Invoicing</text></g><g><animateMotion dur="70s" begin="-40s" repeatCount="indefinite"><mpath href="#ho2"/></animateMotion><circle r="7" fill="#170A05" stroke="#87888A" stroke-width="2" stroke-dasharray="2 3"/><text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="0.6">AI &amp; MCP Gateway</text></g><circle cx="1130" cy="264" r="5" fill="#F08B53"/><text x="1116" y="268" class="mono" font-size="11.5" fill="#F08B53" text-anchor="end">docs live elsewhere ↗</text><text x="64" y="262" class="mono" font-size="12" fill="#87888A" letter-spacing="2.4">WHO LOOKS IN</text><text x="64" y="298" class="sans" font-size="15" font-weight="700" fill="#F8EDE5">Evaluator</text><text x="64" y="316" class="mono" font-size="11.5" fill="#F08B53">what is this?</text><text x="64" y="342" class="sans" font-size="15" font-weight="700" fill="#F8EDE5">Developer</text><text x="64" y="360" class="mono" font-size="11.5" fill="#F08B53">where do I start?</text><text x="64" y="386" class="sans" font-size="15" font-weight="700" fill="#F8EDE5">Search engine</text><text x="64" y="404" class="mono" font-size="11.5" fill="#F08B53">canonical URLs</text><text x="64" y="430" class="sans" font-size="15" font-weight="700" fill="#F8EDE5">AI agent</text><text x="64" y="448" class="mono" font-size="11.5" fill="#F08B53">llms.txt</text><text x="64" y="500" class="mono" font-size="11.5" fill="#87888A">closer to the centre</text><text x="64" y="518" class="mono" font-size="11.5" fill="#87888A">= further along</text>
+<path id="ho0" d="M660,410 a120,70 0 1,0 240,0 a120,70 0 1,0 -240,0" fill="none" stroke="#F8EDE5" stroke-opacity="0.26" stroke-width="1.5" />
+<path id="ho1" d="M600,410 a180,94 0 1,0 360,0 a180,94 0 1,0 -360,0" fill="none" stroke="#F8EDE5" stroke-opacity="0.21" stroke-width="1.5" />
+<path id="ho2" d="M540,410 a240,118 0 1,0 480,0 a240,118 0 1,0 -480,0" fill="none" stroke="#F8EDE5" stroke-opacity="0.17" stroke-width="1.5" />
+<path id="ho3" d="M485,410 a295,142 0 1,0 590,0 a295,142 0 1,0 -590,0" fill="none" stroke="#F8EDE5" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="3 7" />
+<rect x="709" y="472" width="141" height="16" rx="8" fill="#170A05"/>
+<text x="780" y="484" class="mono" font-size="11" fill="#87888A" text-anchor="middle">generally available</text>
+<rect x="760" y="496" width="41" height="16" rx="8" fill="#170A05"/>
+<text x="780" y="508" class="mono" font-size="11" fill="#87888A" text-anchor="middle">beta</text>
+<rect x="756" y="520" width="48" height="16" rx="8" fill="#170A05"/>
+<text x="780" y="532" class="mono" font-size="11" fill="#87888A" text-anchor="middle">alpha</text>
+<rect x="709" y="544" width="141" height="16" rx="8" fill="#170A05"/>
+<text x="780" y="556" class="mono" font-size="11" fill="#87888A" text-anchor="middle">planned · exploring</text>
+<circle cx="780" cy="410" r="84" fill="#E14817" opacity=".18" filter="url(#hglow)"/><circle cx="780" cy="410" r="56" fill="#E14817"/><text x="780" y="409" class="sans" font-size="16" font-weight="700" fill="#F8EDE5" text-anchor="middle">Labs64.IO</text><text x="780" y="426" class="sans" font-size="13" font-weight="500" fill="#F8EDE5" text-anchor="middle">Ecosystem</text><g>
+<animateMotion dur="30s" begin="-3.6s" repeatCount="indefinite">
+<mpath href="#ho0"/>
+</animateMotion>
+<circle r="9" fill="#E14817" stroke="#F8EDE5" stroke-width="2" />
+<text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="1">AuditFlow</text>
+</g>
+<g>
+<animateMotion dur="30s" begin="-18.6s" repeatCount="indefinite">
+<mpath href="#ho0"/>
+</animateMotion>
+<circle r="9" fill="#E14817" stroke="#F8EDE5" stroke-width="2" />
+<text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="1">Auth Gateway</text>
+</g>
+<g>
+<animateMotion dur="42s" begin="-15.5s" repeatCount="indefinite">
+<mpath href="#ho1"/>
+</animateMotion>
+<circle r="7.5" fill="#170A05" stroke="#E14817" stroke-width="3.5" />
+<text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="1">Payment Gateway</text>
+</g>
+<g>
+<animateMotion dur="42s" begin="-36.5s" repeatCount="indefinite">
+<mpath href="#ho1"/>
+</animateMotion>
+<circle r="7.5" fill="#170A05" stroke="#E14817" stroke-width="3.5" />
+<text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="1">Reporting</text>
+</g>
+<g>
+<animateMotion dur="54s" begin="-2.7s" repeatCount="indefinite">
+<mpath href="#ho2"/>
+</animateMotion>
+<circle r="8" fill="#F2951C" stroke="#F2951C" stroke-width="2" />
+<text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="1">Checkout</text>
+</g>
+<g>
+<animateMotion dur="54s" begin="-29.7s" repeatCount="indefinite">
+<mpath href="#ho2"/>
+</animateMotion>
+<circle r="8" fill="#F2951C" stroke="#F2951C" stroke-width="2" />
+<text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="1">Customer Portal</text>
+</g>
+<g>
+<animateMotion dur="70s" begin="-11.9s" repeatCount="indefinite">
+<mpath href="#ho3"/>
+</animateMotion>
+<circle r="7" fill="#170A05" stroke="#87888A" stroke-width="2" stroke-dasharray="2 3" />
+<text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="0.6">Invoicing</text>
+</g>
+<g>
+<animateMotion dur="70s" begin="-46.9s" repeatCount="indefinite">
+<mpath href="#ho3"/>
+</animateMotion>
+<circle r="7" fill="#170A05" stroke="#87888A" stroke-width="2" stroke-dasharray="2 3" />
+<text x="14" y="-8" class="sans" font-size="13" font-weight="700" fill="#F8EDE5" fill-opacity="0.6">AI &amp; MCP Gateway</text>
+</g>
+<circle cx="1130" cy="240" r="5" fill="#F08B53"/><text x="1116" y="244" class="mono" font-size="11.5" fill="#F08B53" text-anchor="end">docs live elsewhere ↗</text><text x="64" y="262" class="mono" font-size="12" fill="#87888A" letter-spacing="2.4">WHO LOOKS IN</text><text x="64" y="298" class="sans" font-size="15" font-weight="700" fill="#F8EDE5">Evaluator</text><text x="64" y="316" class="mono" font-size="11.5" fill="#F08B53">what is this?</text><text x="64" y="342" class="sans" font-size="15" font-weight="700" fill="#F8EDE5">Developer</text><text x="64" y="360" class="mono" font-size="11.5" fill="#F08B53">where do I start?</text><text x="64" y="386" class="sans" font-size="15" font-weight="700" fill="#F8EDE5">Search engine</text><text x="64" y="404" class="mono" font-size="11.5" fill="#F08B53">canonical URLs</text><text x="64" y="430" class="sans" font-size="15" font-weight="700" fill="#F8EDE5">AI agent</text><text x="64" y="448" class="mono" font-size="11.5" fill="#F08B53">llms.txt</text><text x="64" y="500" class="mono" font-size="11.5" fill="#87888A">closer to the centre</text><text x="64" y="518" class="mono" font-size="11.5" fill="#87888A">= further along</text>
 <text x="64" y="598" class="mono" font-size="13" fill="#87888A">MIT · Jekyll · Docker-first</text>
 <text x="1136" y="598" class="mono" font-size="13" fill="#F08B53" text-anchor="end">labs64.io/docs</text>
 <rect x="0" y="636" width="1200" height="4" fill="#E14817" opacity=".9"><animate attributeName="width" dur="6s" repeatCount="indefinite" values="0;1200"/></rect>

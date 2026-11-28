@@ -2,7 +2,7 @@
 # Rendered by _includes/module-status.html, the module explorer and the navigation.
 # Never hand-write a status into a page or into navigation.yml.
 #
-# status: beta | alpha | planned | exploring   (there is deliberately no GA tier)
+# status: ga | beta | alpha | planned | exploring   (ga = generally available)
 # Releases are frequent, so versions are deliberately not stored or shown here.
 # group:  available | planned
 # area:   core | commerce | extensions   (the documentation's Services & Modules grouping)
@@ -12,7 +12,7 @@
   tagline: "Publish once, route anywhere, lose nothing"
   url: "/products/auditflow/"
   repo: "https://github.com/Labs64/labs64.io-auditflow"
-  status: beta
+  status: ga
   group: available
   area: core
 
@@ -21,7 +21,7 @@
   tagline: "One authenticated edge for every module"
   url: "/products/auth-gateway/"
   repo: "https://github.com/Labs64/labs64.io-authgateway"
-  status: beta
+  status: ga
   group: available
   area: core
 
@@ -39,7 +39,7 @@
   tagline: "One API across multiple payment providers"
   url: "/products/payment-gateway/"
   repo: "https://github.com/Labs64/labs64.io-payment-gateway"
-  status: alpha
+  status: beta
   group: available
   area: commerce
 
@@ -48,7 +48,7 @@
   tagline: "Reports over stored events, each customer's own"
   url: "/products/reporting/"
   repo: "https://github.com/Labs64/labs64.io-reporting"
-  status: alpha
+  status: beta
   group: available
   area: extensions
 

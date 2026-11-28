@@ -2141,6 +2141,7 @@ a.NL_pricing_tooltip {
     white-space: nowrap;
     vertical-align: middle;
 }
+.NL_status--ga        { background: #0b4a2c; color: #ffffff; }
 .NL_status--beta      { background: #1f6f43; color: #ffffff; }
 .NL_status--alpha     { background: #8a5a00; color: #ffffff; }
 .NL_status--planned   { background: #e2e8f0; color: #475569; }

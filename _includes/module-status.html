@@ -5,6 +5,7 @@ Status labels and CSS classes are defined here only.
 {%- assign m = site.data.modules | where: "id", include.id | first -%}
 {%- if m -%}
   {%- case m.status -%}
+    {%- when 'ga' -%}{%- assign label = 'Generally Available' -%}
     {%- when 'beta' -%}{%- assign label = 'Beta' -%}
     {%- when 'alpha' -%}{%- assign label = 'Alpha' -%}
     {%- when 'planned' -%}{%- assign label = 'Planned' -%}

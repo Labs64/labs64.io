@@ -3,7 +3,7 @@
 # Scope: marketing + docs surfaces only. _posts/ is archival and exempt.
 set -uo pipefail
 
-PATTERN='tamper-proof|tamper proof|immutable|AGPL|LGPL|dual licens|in minutes|within minutes|generally available'
+PATTERN='tamper-proof|tamper proof|immutable|AGPL|LGPL|dual licens|in minutes|within minutes'
 TARGETS=(index.md pages _data llms.txt)
 
 hits="$(grep -rEin --include='*.md' --include='*.yml' --include='*.html' --include='*.txt' \

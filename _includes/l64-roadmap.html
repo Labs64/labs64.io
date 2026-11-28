@@ -6,11 +6,12 @@ inside existing modules (_data/roadmap.yml). No dates.
   <div class="L64M_head"><h2>What is next, <span class="hl">as it stands today</span></h2>
     <p>Nothing here has a date. Status comes straight from the repositories, and moves as work lands.</p></div>
   <ol class="L64M_road">
-    {%- assign l64_stages = "beta|alpha|planned|exploring" | split: "|" -%}
+    {%- assign l64_stages = "ga|beta|alpha|planned|exploring" | split: "|" -%}
     {%- for st in l64_stages -%}
     <li class="st st--{{ st }}">
       <span class="node" aria-hidden="true"></span>
       {%- case st -%}
+      {%- when 'ga' -%}<h3>Generally Available</h3><p>Released for production use.</p>
       {%- when 'beta' -%}<h3>Beta</h3><p>Deployable and used across the ecosystem. The contract may still change before 1.0.</p>
       {%- when 'alpha' -%}<h3>Alpha</h3><p>Runs, but is incomplete and has known gaps. Expect breaking changes.</p>
       {%- when 'planned' -%}<h3>Planned</h3><p>Committed on the roadmap. Not started, so there is nothing to run yet.</p>
