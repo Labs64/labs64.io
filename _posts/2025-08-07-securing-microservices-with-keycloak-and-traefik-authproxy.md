@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Traefik forwardAuth with Keycloak: securing microservices at the edge (2026 update)"
+title: "Traefik forwardAuth with Keycloak: securing microservices at the edge"
 description: "How Traefik's forwardAuth middleware and a Keycloak-issued JWT secure microservices at the edge: request flow, Keycloak endpoints and proxy settings, trusted headers, and the settings that changed in Traefik 3."
 author:
   name: Labs64.IO Ecosystem
   url: https://labs64.io
 image:
-  url: /img/blog/securing-microservices-keycloak-hero.jpg
+  url: /img/blog/securing-microservices-keycloak-hero.png
 tags:
   - Traefik
   - Keycloak

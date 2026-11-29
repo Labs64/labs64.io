@@ -192,6 +192,20 @@ blockquote {
     font-size: 14px;
 }
 
+/* Articles: the gap before Related Posts matches the page margin, which also holds on the right. */
+@media (min-width: 992px) {
+    .NL_other_posts {
+        padding-right: 0;
+        padding-left: 30px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .NL_other_posts {
+        padding-left: 50px;
+    }
+}
+
 .NL_other_posts > h3 {
     margin-top: 0px;
     color: #666666;
@@ -237,6 +251,7 @@ blockquote {
 .NL_related_post > a > div > h4 {
     color: #7B2A10;
     line-height: 20px;
+    overflow-wrap: break-word;
 }
 
 .NL_related_post > a > div > time {

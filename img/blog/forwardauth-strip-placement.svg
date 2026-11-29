@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 776 416" width="776" height="416" role="img" aria-labelledby="forwardauth-strip-placement-title forwardauth-strip-placement-desc">
+<title id="forwardauth-strip-placement-title">Where to remove Authorization in the route</title>
+<desc id="forwardauth-strip-placement-desc">Removing the header before forwardAuth returns 401, moving the single native filter after it erases the identity headers, and a chain after forwardAuth delivers identity without the token.</desc>
+<defs><marker id="forwardauth-strip-placement-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5C5C5C"/></marker><marker id="forwardauth-strip-placement-ac" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#E14817"/></marker></defs>
+<rect width="776" height="416" fill="#F9F9F9"/>
+<text x="16" y="24" fill="#666666" font-size="12" font-weight="400" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="start">One native filter already removes client-sent X-Auth-* headers. Where can Authorization go?</text>
+<text x="16" y="56" fill="#333333" font-size="13" font-weight="700" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="start">A  Add it to the native filter, before authentication</text>
+<path d="M232,100 H276" fill="none" stroke="#5C5C5C" stroke-width="1.2" marker-end="url(#forwardauth-strip-placement-a)"/>
+<path d="M496,100 H540" fill="none" stroke="#5C5C5C" stroke-width="1.2" marker-end="url(#forwardauth-strip-placement-a)"/>
+<rect x="16" y="72" width="216" height="56" rx="6" fill="#F9F9F9"/>
+<rect x="16" y="72" width="216" height="56" rx="6" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+<text x="124" y="96" fill="#333333" font-size="13" font-weight="700" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Native filter</text>
+<text x="124" y="115" fill="#666666" font-size="11" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="middle">remove X-Auth-*, token</text>
+<rect x="280" y="72" width="216" height="56" rx="6" fill="#F9F9F9"/>
+<rect x="280" y="72" width="216" height="56" rx="6" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+<text x="388" y="96" fill="#333333" font-size="13" font-weight="700" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">forwardAuth</text>
+<text x="388" y="115" fill="#666666" font-size="11" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="middle">no token to check</text>
+<rect x="544" y="72" width="216" height="56" rx="6" fill="#F9F9F9"/>
+<rect x="544" y="72" width="216" height="56" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="652" y="96" fill="#333333" font-size="13" font-weight="700" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">401</text>
+<text x="652" y="115" fill="#666666" font-size="11" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="middle">valid callers rejected</text>
+<text x="16" y="168" fill="#333333" font-size="13" font-weight="700" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="start">B  Move that single filter after authentication</text>
+<path d="M232,212 H276" fill="none" stroke="#5C5C5C" stroke-width="1.2" marker-end="url(#forwardauth-strip-placement-a)"/>
+<path d="M496,212 H540" fill="none" stroke="#5C5C5C" stroke-width="1.2" marker-end="url(#forwardauth-strip-placement-a)"/>
+<rect x="16" y="184" width="216" height="56" rx="6" fill="#F9F9F9"/>
+<rect x="16" y="184" width="216" height="56" rx="6" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+<text x="124" y="208" fill="#333333" font-size="13" font-weight="700" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">forwardAuth</text>
+<text x="124" y="227" fill="#666666" font-size="11" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="middle">sets X-Auth-User</text>
+<rect x="280" y="184" width="216" height="56" rx="6" fill="#F9F9F9"/>
+<rect x="280" y="184" width="216" height="56" rx="6" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+<text x="388" y="208" fill="#333333" font-size="13" font-weight="700" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Native filter</text>
+<text x="388" y="227" fill="#666666" font-size="11" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="middle">remove X-Auth-*, token</text>
+<rect x="544" y="184" width="216" height="56" rx="6" fill="#F9F9F9"/>
+<rect x="544" y="184" width="216" height="56" rx="6" fill="#FFFFFF" stroke="#8A8A8A" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="652" y="208" fill="#333333" font-size="13" font-weight="700" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">200, no identity</text>
+<text x="652" y="227" fill="#666666" font-size="11" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="middle">X-Auth-User erased</text>
+<text x="16" y="280" fill="#B63A10" font-size="13" font-weight="700" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="start">C  Leave the filter first, chain the removal after authentication</text>
+<path d="M232,324 H276" fill="none" stroke="#E14817" stroke-width="1.2" marker-end="url(#forwardauth-strip-placement-ac)"/>
+<path d="M496,324 H540" fill="none" stroke="#E14817" stroke-width="1.2" marker-end="url(#forwardauth-strip-placement-ac)"/>
+<rect x="16" y="296" width="216" height="56" rx="6" fill="#F9F9F9"/>
+<rect x="16" y="296" width="216" height="56" rx="6" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+<text x="124" y="320" fill="#333333" font-size="13" font-weight="700" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">forwardAuth</text>
+<text x="124" y="339" fill="#666666" font-size="11" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="middle">sets X-Auth-User</text>
+<rect x="280" y="296" width="216" height="56" rx="6" fill="#F9F9F9"/>
+<rect x="280" y="296" width="216" height="56" rx="6" fill="#FFFFFF" stroke="#333333" stroke-width="1"/>
+<text x="388" y="320" fill="#333333" font-size="13" font-weight="700" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">strip-authorization</text>
+<text x="388" y="339" fill="#666666" font-size="11" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="middle">Authorization: ""</text>
+<rect x="544" y="296" width="216" height="56" rx="6" fill="#F9F9F9"/>
+<rect x="544" y="296" width="216" height="56" rx="6" fill="#FCEBE5" stroke="#E14817" stroke-width="1"/>
+<text x="652" y="320" fill="#333333" font-size="13" font-weight="700" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">200, identity only</text>
+<text x="652" y="339" fill="#666666" font-size="11" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="middle">token never arrives</text>
+<line x1="16" y1="376" x2="760" y2="376" stroke="#333333" stroke-opacity="0.12"/>
+<text x="16" y="401" fill="#666666" font-size="10" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="start" letter-spacing="0.12em">LEGEND</text>
+<rect x="96" y="390" width="24" height="14" rx="4" fill="#FCEBE5" stroke="#E14817"/>
+<text x="128" y="401" fill="#666666" font-size="12" font-weight="400" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="start">works</text>
+<rect x="200" y="390" width="24" height="14" rx="4" fill="#FFFFFF" stroke="#8A8A8A" stroke-dasharray="5,4"/>
+<text x="232" y="401" fill="#666666" font-size="12" font-weight="400" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="start">fails</text>
+</svg>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 472" width="840" height="472" role="img" aria-labelledby="forwardauth-strip-hero-title forwardauth-strip-hero-desc">
+<title id="forwardauth-strip-hero-title">Traefik removes the Authorization header</title>
+<desc id="forwardauth-strip-hero-desc">A request enters Traefik with a bearer token and reaches the backend with the identity header and without Authorization.</desc>
+<defs><marker id="forwardauth-strip-hero-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5C5C5C"/></marker><marker id="forwardauth-strip-hero-ac" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#E14817"/></marker></defs>
+<rect width="840" height="472" fill="#F9F9F9"/>
+<text x="420" y="68" fill="#333333" font-size="34" font-weight="700" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">The token stops at the edge</text>
+<rect x="32" y="128" width="288" height="256" rx="10" fill="#FFFFFF" stroke="#333333"/>
+<text x="56" y="168" fill="#666666" font-size="11" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="start" letter-spacing="0.12em">REQUEST FROM CLIENT</text>
+<line x1="56" y1="184" x2="296" y2="184" stroke="#333333" stroke-opacity="0.12"/>
+<rect x="520" y="128" width="288" height="256" rx="10" fill="#FFFFFF" stroke="#333333"/>
+<text x="544" y="168" fill="#666666" font-size="11" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="start" letter-spacing="0.12em">REQUEST TO BACKEND</text>
+<line x1="544" y1="184" x2="784" y2="184" stroke="#333333" stroke-opacity="0.12"/>
+<text x="56" y="220" fill="#333333" font-size="13" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="start">GET / HTTP/1.1</text>
+<text x="56" y="252" fill="#333333" font-size="13" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="start">Host: localhost:8000</text>
+<text x="544" y="220" fill="#333333" font-size="13" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="start">GET / HTTP/1.1</text>
+<text x="544" y="252" fill="#333333" font-size="13" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="start">Host: localhost:8000</text>
+<rect x="48" y="268" width="256" height="28" rx="4" fill="#FCEBE5" stroke="#E14817"/>
+<text x="56" y="287" fill="#B63A10" font-size="13" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="start" font-weight="700">Authorization: Bearer …</text>
+<rect x="536" y="268" width="256" height="28" rx="4" fill="none" stroke="#E14817" stroke-dasharray="5,4"/>
+<text x="544" y="287" fill="#666666" font-size="13" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="start" text-decoration="line-through">Authorization: Bearer …</text>
+<text x="544" y="332" fill="#333333" font-size="13" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="start">X-Auth-User: alice</text>
+<path d="M320,256 H354" fill="none" stroke="#E14817" stroke-width="1.2" marker-end="url(#forwardauth-strip-hero-ac)"/>
+<path d="M484,256 H518" fill="none" stroke="#E14817" stroke-width="1.2" marker-end="url(#forwardauth-strip-hero-ac)"/>
+<polygon points="420,184 484,220 484,292 420,328 356,292 356,220" fill="#E14817"/>
+<text x="420" y="249" fill="#FFFFFF" font-size="20" font-weight="700" font-family="Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Traefik</text>
+<text x="420" y="272" fill="#FFFFFF" font-size="12" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="middle">forwardAuth</text>
+<text x="420" y="289" fill="#FFFFFF" font-size="12" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="middle">+ remove</text>
+<text x="420" y="432" fill="#666666" font-size="14" font-weight="400" font-family="'Roboto Mono', ui-monospace, Menlo, monospace" text-anchor="middle">authenticate first, then delete the header</text>
+</svg>

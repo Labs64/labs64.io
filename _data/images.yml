@@ -667,7 +667,7 @@
   publisher: "Labs64.IO"
 
 - id: securing-microservices-keycloak-hero
-  source: /img/blog/securing-microservices-keycloak-hero.jpg
+  source: /img/blog/securing-microservices-keycloak-hero.png
   title: "Securing microservices keycloak"
   caption: "Securing microservices keycloak"
   license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
@@ -721,3 +721,30 @@
   license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
   author: "Labs64.IO"
   publisher: "Labs64.IO"
+
+- id: forwardauth-strip-hero
+  source: /img/blog/forwardauth-strip-hero.png
+  title: "Traefik ForwardAuth removes the Authorization header"
+  caption: "Traefik ForwardAuth removes the Authorization header"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
+
+- id: forwardauth-strip-sequence
+  source: /img/blog/forwardauth-strip-sequence.png
+  title: "ForwardAuth first, then remove Authorization"
+  caption: "ForwardAuth first, then remove Authorization"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
+
+- id: forwardauth-strip-placement
+  source: /img/blog/forwardauth-strip-placement.png
+  title: "Where to remove the Authorization header"
+  caption: "Where to remove the Authorization header"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
