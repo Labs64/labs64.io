@@ -28,8 +28,8 @@
 <path id="ho1" d="M600,410 a180,94 0 1,0 360,0 a180,94 0 1,0 -360,0" fill="none" stroke="#F8EDE5" stroke-opacity="0.21" stroke-width="1.5" />
 <path id="ho2" d="M540,410 a240,118 0 1,0 480,0 a240,118 0 1,0 -480,0" fill="none" stroke="#F8EDE5" stroke-opacity="0.17" stroke-width="1.5" />
 <path id="ho3" d="M485,410 a295,142 0 1,0 590,0 a295,142 0 1,0 -590,0" fill="none" stroke="#F8EDE5" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="3 7" />
-<rect x="709" y="472" width="141" height="16" rx="8" fill="#170A05"/>
-<text x="780" y="484" class="mono" font-size="11" fill="#87888A" text-anchor="middle">generally available</text>
+<rect x="766" y="472" width="27" height="16" rx="8" fill="#170A05"/>
+<text x="780" y="484" class="mono" font-size="11" fill="#87888A" text-anchor="middle">GA</text>
 <rect x="760" y="496" width="41" height="16" rx="8" fill="#170A05"/>
 <text x="780" y="508" class="mono" font-size="11" fill="#87888A" text-anchor="middle">beta</text>
 <rect x="756" y="520" width="48" height="16" rx="8" fill="#170A05"/>

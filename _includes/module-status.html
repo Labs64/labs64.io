@@ -4,13 +4,14 @@ Status labels and CSS classes are defined here only.
 {%- endcomment -%}
 {%- assign m = site.data.modules | where: "id", include.id | first -%}
 {%- if m -%}
+  {%- assign hint = nil -%}
   {%- case m.status -%}
-    {%- when 'ga' -%}{%- assign label = 'Generally Available' -%}
+    {%- when 'ga' -%}{%- assign label = 'GA' -%}{%- assign hint = 'Generally Available' -%}
     {%- when 'beta' -%}{%- assign label = 'Beta' -%}
     {%- when 'alpha' -%}{%- assign label = 'Alpha' -%}
     {%- when 'planned' -%}{%- assign label = 'Planned' -%}
     {%- when 'exploring' -%}{%- assign label = 'Exploring' -%}
     {%- else -%}{%- assign label = m.status -%}
   {%- endcase -%}
-  <span class="NL_status NL_status--{{ m.status }}">{{ label }}</span>
+  <span class="NL_status NL_status--{{ m.status }}"{% if hint %} title="{{ hint }}"{% endif %}>{{ label }}</span>
 {%- endif -%}
