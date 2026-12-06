@@ -43,7 +43,6 @@ topnav_sticker_target: "_self"
 google_analytics_tracking_id:
 #google_ads_tracking_id: "AW-1001458997"
 google_ads_tracking_id:
-yandex_metrika_tracking_id:
 
 # Build settings
 markdown: kramdown

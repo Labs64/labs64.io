@@ -7,9 +7,9 @@ layout: compress
 <body>
 <a href="#wrapper" class="sr-only sr-only-focusable">Skip to content</a>
 {% include nav.html %}
-<div id="wrapper">
+<main id="wrapper" tabindex="-1">
     {{ content }}
-</div>
+</main>
 {% include footer.html %}
 {% include js.html %}
 {% if page.guidechimp %}

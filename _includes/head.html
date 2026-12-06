@@ -37,8 +37,10 @@
     {% include jsonld.html %}
 
     <!-- Custom Fonts, CSS -->
-    <link rel="stylesheet" href="{{ '/css/roboto.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/css/font-awesome.4.5.0.min.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/css/roboto.css' | relative_url }}" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="{{ '/css/roboto.css' | relative_url }}"></noscript>
+    <link rel="stylesheet" href="{{ '/css/font-awesome.4.5.0.min.css' | relative_url }}" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="{{ '/css/font-awesome.4.5.0.min.css' | relative_url }}"></noscript>
     {% if page.use_slick %}
     <link rel="stylesheet" href="{{ '/css/slick.1.8.1.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/css/slick-theme.1.8.1.css' | relative_url }}">
