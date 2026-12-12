@@ -29,6 +29,10 @@ This post is the reference we wanted when we wrote our first charts. It shows ho
 
 For a Helm-based walk-through of one middleware, see [Configuring Traefik Middleware for Kubernetes](/blog/2025/08/01/configuring-traefik-middleware-for-kubernetes/).
 
+**Before you start**
+
+- A cluster with Traefik 3 and its CRDs. The examples assume your own namespaces, hosts and services (`whoami`, `foo`).
+
 ## Background: routers, middlewares and services
 
 Traefik routes a request in three stages. A **router** decides by a rule (host, path) whether a request belongs to it. Attached **middlewares** tweak the request before it goes to the backend, or the answer before it goes to the client. A **service** is the backend. The documentation defines two attachment levels: router-level middlewares run first, followed by service-level middlewares. Middlewares that use the same protocol can be combined into chains.

@@ -15,6 +15,7 @@ tags:
   - Spring Boot
   - NetworkPolicy
   - Helm
+last_modified_at: 2026-12-12
 ---
 
 When one service calls another inside the same cluster, how should the callee know who is calling? The textbook answer is OAuth2: the caller fetches a token from the identity provider and sends it along. It works, but for two services sitting next to each other it means an extra token request, client secrets to manage and often a detour through the public gateway, for every single call.
@@ -27,6 +28,10 @@ This post describes how the Labs64.IO Payment Gateway now sends audit events to 
 - how trusted identity headers and a service principal replace a token for internal calls,
 - how one shared builder keeps the header contract consistent,
 - why a NetworkPolicy is not optional in this design.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-payment-gateway](https://github.com/Labs64/labs64.io-payment-gateway){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: three ways for services to authenticate each other
 

@@ -17,6 +17,7 @@ tags:
   - Kubernetes
   - Helm
   - Security
+last_modified_at: 2026-12-12
 ---
 
 > **Update, 25 Nov 2026.** This post was first published in August 2025 and describes the same pattern, rewritten against Traefik 3.8 and Keycloak 26 documentation and the current Labs64.IO Auth Gateway. The original described a role-mapping file; the Auth Gateway now derives routes and scopes from each module's OpenAPI contract and asks a central policy engine. The URL has not changed.
@@ -31,6 +32,10 @@ Traefik supports this with the **`forwardAuth`** middleware. This post explains 
 - which Keycloak endpoints and proxy options an auth service depends on,
 - how to pass a trusted identity to backends and prevent forged headers,
 - which `forwardAuth` settings to set explicitly, and what is deprecated.
+
+**Before you start**
+
+- The configuration shown is an excerpt. Replace `<auth-gateway>`, `<namespace>` and `<port>` with your service values.
 
 ## Background: what forwardAuth does
 

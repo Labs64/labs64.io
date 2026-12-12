@@ -14,6 +14,7 @@ tags:
   - Helm
   - Ingress
   - Auth Gateway
+last_modified_at: 2026-12-12
 ---
 
 For years, getting HTTP traffic into a Kubernetes cluster meant choosing an ingress controller and then writing its own YAML dialect. Every Helm chart that shipped such routing rules was tied to that one controller, and moving to another meant rewriting every chart.
@@ -26,6 +27,10 @@ This post explains how the [Labs64.IO Helm charts](https://github.com/Labs64/lab
 - how a shared Helm template can give every module one standard `HTTPRoute`,
 - which gateway features are portable today and which still need vendor extensions,
 - why the filter that removes identity headers must run before authentication.
+
+**Before you start**
+
+- To run the commands: Git and Helm. No cluster is needed; `helm template` only renders.
 
 ## Background: what the Gateway API changes
 
@@ -92,6 +97,7 @@ To read the filter order yourself:
 
 ```bash
 git clone https://github.com/Labs64/labs64.io-helm-charts.git && cd labs64.io-helm-charts
+helm dependency build charts/auditflow
 helm template af charts/auditflow --set gateway.enabled=true \
   --api-versions gateway.networking.k8s.io/v1 --api-versions traefik.io/v1alpha1 \
   | grep -n "type: \(RequestHeaderModifier\|ExtensionRef\|ResponseHeaderModifier\|URLRewrite\)"

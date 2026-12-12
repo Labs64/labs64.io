@@ -14,6 +14,7 @@ tags:
   - State Machine
   - Spring Boot
   - Stripe
+last_modified_at: 2026-12-12
 ---
 
 A customer's order is worth 149 euros. Your system asks the payment provider to capture the money, and the request times out. Did the money move? You do not know. If you mark the payment `FAILED` anyway and the capture actually went through, the customer has been charged and told it failed. That means an angry support ticket, and a double charge if they simply try again.
@@ -26,6 +27,10 @@ This post explains the rule the [Labs64.IO Payment Gateway](/products/payment-ga
 - why mixing the two causes the worst kind of payment incident,
 - a small, provider-neutral vocabulary for "we do not know yet",
 - how to record the reason without settling the payment, even when an exception is thrown.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-payment-gateway](https://github.com/Labs64/labs64.io-payment-gateway){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: final and non-final payment states
 

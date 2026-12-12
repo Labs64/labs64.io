@@ -15,6 +15,7 @@ tags:
   - Spring Boot
   - Java
   - Payments
+last_modified_at: 2026-12-12
 ---
 
 A hosted checkout looks simple: create a session, send the customer to the provider's payment page, wait for confirmation. In a demo it works on the first try. In production, the network drops a request, a webhook arrives twice, and the customer's browser comes back at the same moment as the provider's confirmation. Each of those can turn into a double charge or a payment shown as failed although the money arrived.
@@ -27,6 +28,11 @@ This post shows how the [Labs64.IO Payment Gateway](/products/payment-gateway/) 
 - how idempotency keys make session creation safe to retry,
 - how to verify Stripe webhooks so that only Stripe can change a payment,
 - how a row lock and final states make racing updates harmless.
+
+**Before you start**
+
+- The Java blocks are excerpts from [labs64.io-payment-gateway](https://github.com/Labs64/labs64.io-payment-gateway){:target="_blank"}{:rel="noopener nofollow"}, not standalone programs.
+- For the Stripe CLI step: a Stripe test account, the Stripe CLI logged in, and the Payment Gateway running locally with its Stripe provider on port 8080.
 
 ## Background: how Stripe Checkout works
 

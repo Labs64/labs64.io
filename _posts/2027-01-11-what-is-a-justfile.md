@@ -77,6 +77,7 @@ For Linux distributions and other packages, see the README table. You can also a
 
 A recipe is a name, optional dependencies after a colon, and an indented body. This justfile was run as shown:
 
+{% raw %}
 ```just
 version := "1.2.3"
 
@@ -91,11 +92,12 @@ build mode="debug": clean
 clean:
     echo cleaning
 ```
+{% endraw %}
 
 Running `just build release` printed `cleaning` first and then `building release v1.2.3`. Three behaviours to note:
 
 - the **dependency** (`clean`) runs before the recipe that names it,
-- the **argument** `mode` has a default (`debug`) and is inserted with `{{mode}}`,
+- the **argument** `mode` has a default (`debug`) and is inserted with {% raw %}`{{mode}}`{% endraw %},
 - the **comment** above a recipe becomes its description in `just --list`.
 
 Running `just` with no arguments runs the first recipe, here `default`, which lists everything:
@@ -111,7 +113,7 @@ The list is the documentation, and it cannot go out of date, because it is gener
 
 ![What happens when you run a just recipe: read the justfile and .env, run dependencies, run the recipe body in the chosen shell](/img/blog/justfile-run-flow.svg "What happens when you run a recipe"){:class="blog-center"}
 
-A caution that matters for a common mistake: arguments are only substituted inside `{{ }}`. A recipe `greet NAME:` with the body `echo "Hello, NAME!"` prints the literal text `Hello, NAME!`. Write `echo "Hello, {{NAME}}!"`.
+A caution that matters for a common mistake: arguments are only substituted inside {% raw %}`{{ }}`{% endraw %}. A recipe `greet NAME:` with the body `echo "Hello, NAME!"` prints the literal text `Hello, NAME!`. Write {% raw %}`echo "Hello, {{NAME}}!"`{% endraw %}.
 
 ### Part 3: variables, `.env` files and multi-line recipes
 
@@ -218,7 +220,7 @@ On our macOS machine, `just clean` ran the `[unix]` body.
 - A justfile is a list of named, runnable project commands; `just --list` is the documentation.
 - `just` is a command runner, not a build system: no `.PHONY`, no `$$`.
 - On Windows, either have an `sh` on the `PATH` or set the shell in the file; PowerShell is the README's recommendation.
-- Use `[windows]` and `[unix]` attributes for per-platform recipes, and `{{ }}` to insert arguments.
+- Use `[windows]` and `[unix]` attributes for per-platform recipes, and {% raw %}`{{ }}`{% endraw %} to insert arguments.
 - Start small: one file, five recipes, called by both people and CI.
 
 ## Related reading

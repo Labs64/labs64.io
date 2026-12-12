@@ -14,9 +14,16 @@ tags:
   - Auth Gateway
   - YAML
   - Java
+last_modified_at: 2026-12-12
 ---
 
 Spring Cloud Gateway is a powerful API gateway that efficiently routes incoming traffic to the appropriate downstream microservices. At its core, this functionality relies on **routes**, which are the fundamental building blocks that define how requests are handled. Understanding how to configure these routes is essential for building a robust and scalable microservice architecture.
+
+**Before you start**
+
+- A Spring Boot application with `spring-cloud-starter-gateway-server-webflux` (Spring Cloud 2025.1).
+- The rate limiter needs Redis and the `ipAddressKeyResolver` bean from [the rate limiting post](/blog/2025/07/14/protect-api-with-requestratelimiter/).
+- `lb://` addresses need Spring Cloud LoadBalancer and a service registry. The host `labs64io-auditflow` is our in-cluster name; use your own backend.
 
 ## Anatomy of a Gateway Route
 
@@ -43,24 +50,26 @@ Here's a breakdown of a practical example, showing how to manage traffic for an 
 spring:
   cloud:
     gateway:
-      routes:
-        - id: auditflow_service_route
-          uri: http://labs64io-auditflow:8080
-          predicates:
-            - Path=/api/v1/audit/**
-          filters:
-            - name: RequestRateLimiter
-              args:
-                key-resolver: "#{@ipAddressKeyResolver}"
-                redis-rate-limiter.replenishRate: 1
-                redis-rate-limiter.burstCapacity: 1
+      server:
+        webflux:
+          routes:
+            - id: auditflow_service_route
+              uri: http://labs64io-auditflow:8080
+              predicates:
+                - Path=/api/v1/audit/**
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    key-resolver: "#{@ipAddressKeyResolver}"
+                    redis-rate-limiter.replenishRate: 1
+                    redis-rate-limiter.burstCapacity: 1
 
-        - id: auditflow_apidocs_route
-          uri: http://labs64io-auditflow:8080
-          predicates:
-            - Path=/auditflow/v3/api-docs
-          filters:
-            - RewritePath=/auditflow/v3/api-docs, /v3/api-docs
+            - id: auditflow_apidocs_route
+              uri: http://labs64io-auditflow:8080
+              predicates:
+                - Path=/auditflow/v3/api-docs
+              filters:
+                - RewritePath=/auditflow/v3/api-docs, /v3/api-docs
 ```
 
 * **`auditflow_service_route`**: This route matches any request path starting with `/api/v1/audit/`. It forwards the request to the `labs64io-auditflow` service and applies a **RequestRateLimiter** filter. This filter, using a custom `ipAddressKeyResolver`, ensures that no single client can flood the service with requests, thus protecting it from abuse.

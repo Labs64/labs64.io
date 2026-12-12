@@ -14,6 +14,7 @@ tags:
   - Multi-Tenancy
   - Spring Boot
   - FastAPI
+last_modified_at: 2026-12-12
 ---
 
 In a microservice platform, every service needs to know who is calling. The obvious answer is to let each service validate the caller's JWT. But token validation is security-critical code: fetching signing keys, handling key rotation, clock skew, caching. Copy it into every service, in every language, and you have many chances to get it subtly wrong.
@@ -26,6 +27,10 @@ This post explains the alternative used in the [Labs64.IO Ecosystem](/architectu
 - which headers carry the identity and how they are protected against forgery,
 - how services read them through one small, fail-closed library,
 - how to keep two implementations of a security contract identical.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-commons](https://github.com/Labs64/labs64.io-commons){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: who checks the token?
 

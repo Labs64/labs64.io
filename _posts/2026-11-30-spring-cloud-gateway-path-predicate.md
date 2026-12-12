@@ -14,6 +14,7 @@ tags:
   - Spring Boot
   - Microservices
   - API Gateway
+last_modified_at: 2026-12-12
 ---
 
 A gateway route is a promise: "everything under this path goes to that service". The promise breaks in small ways. A request for `/companies` returns 404 while `/companies/42` works, or the other way round, and the route looks right in the YAML.
@@ -26,6 +27,10 @@ This post answers one precise question that many developers type into a search b
 - what changed for trailing slashes between Spring Framework 6 and 7,
 - how `StripPrefix` and `RewritePath` change the path the backend sees,
 - a short checklist for debugging a route that returns 404.
+
+**Before you start**
+
+- The snippets are configuration fragments for a Spring Cloud Gateway Server WebFlux application (`spring-cloud-starter-gateway-server-webflux`, Spring Cloud 2025.1). Replace `companies-service` with your backend.
 
 ## Background: what a Path predicate is
 

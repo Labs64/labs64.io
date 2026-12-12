@@ -15,6 +15,7 @@ tags:
   - Python
   - FastAPI
   - Reliability
+last_modified_at: 2026-12-12
 ---
 
 Most services call other services, and most of those calls have two timeouts: the one *your caller* is willing to wait, and the one *your client library* is willing to wait. When the second is longer than the first, a single slow dependency can quietly freeze your service, and the logs will not tell you why.
@@ -27,6 +28,10 @@ This post tells the story of exactly that problem in the S3 archive of [AuditFlo
 - how to calculate client timeouts and retries from your caller's deadline,
 - how to keep a batch of writes from running past that deadline,
 - how to make a hung Python process print where it is stuck.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-auditflow](https://github.com/Labs64/labs64.io-auditflow){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: who waits for whom
 

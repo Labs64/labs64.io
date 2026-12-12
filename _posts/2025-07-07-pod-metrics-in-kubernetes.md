@@ -14,13 +14,14 @@ tags:
   - Metrics API
   - Troubleshooting
   - Prometheus
+last_modified_at: 2026-12-12
 ---
 
 > **Update, 25 Nov 2026.** This post was first published in July 2025 as an overview of pod metrics. It is now organised around the problem people actually search for: `kubectl top` returns an error or nothing. The URL has not changed.
 
 You run `kubectl top pod` to see which workload eats the memory, and the cluster answers with an error instead of a table. The cluster is healthy, the pods are running, and the one command that should show resource use does not work.
 
-This post explains what `kubectl top` needs, why it fails, and how to fix it step by step. It is written for developers and operators of Kubernetes clusters, including local ones. Facts come from the kubectl source code, the metrics-server README and FAQ (v0.9.1, released 29 Oct 2026, checked 25 Nov 2026) and the kube-state-metrics and cAdvisor documentation. We did not run these commands against a cluster for this update, because no cluster was available in our environment; the error texts are quoted from the kubectl source.
+This post explains what `kubectl top` needs, why it fails, and how to fix it step by step. It is written for developers and operators of Kubernetes clusters, including local ones. Facts come from the kubectl source code, the metrics-server README and FAQ (v0.9.1, released 29 Oct 2026, checked 25 Nov 2026) and the kube-state-metrics and cAdvisor documentation. On 12 Dec 2026 we ran the checks and the `kubectl top` commands on a local k3d cluster, which ships metrics-server; we did not run the install step. The error texts are quoted from the kubectl source.
 
 **After reading, you will know:**
 
@@ -29,6 +30,11 @@ This post explains what `kubectl top` needs, why it fails, and how to fix it ste
 - how to install metrics-server and which flags local clusters need,
 - how to query the Metrics API directly to find the broken part,
 - which PromQL queries answer the monitoring questions that `kubectl top` cannot.
+
+**Before you start**
+
+- `kubectl` access to a cluster, with permission to install into `kube-system` if metrics-server is missing.
+- Replace `my-pod` with one of your pod names.
 
 ## Background: where `kubectl top` gets its numbers
 

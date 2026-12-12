@@ -14,6 +14,7 @@ tags:
   - API Design
   - Contract-Driven Development
   - Java
+last_modified_at: 2026-12-12
 ---
 {% comment %}
 BEFORE PUBLISHING (checked 2026-11-13, delete this block afterwards):
@@ -34,6 +35,11 @@ This post shows how the [Labs64.IO Payment Gateway](/products/payment-gateway/) 
 - how to generate versioned JSON Schema files from an OpenAPI document,
 - how to publish them at stable addresses and reference them from the payload,
 - what a schema does and does not promise.
+
+**Before you start**
+
+- The `just` recipes run in a clone of [labs64.io-payment-gateway](https://github.com/Labs64/labs64.io-payment-gateway){:target="_blank"}{:rel="noopener nofollow"}.
+- To run it you need JDK 25, Maven and the parent POM from `labs64.io-commons`, installed with the version that the module's `pom.xml` names in `<parent>` (0.1.7 at the time of writing).
 
 ## Background: what "self-describing" means
 
@@ -83,9 +89,16 @@ The `const` makes the URI part of the contract. The field is really emitted; lis
 
 A small generator, `OpenApiSchemaGeneratorCli`, extracts each component into its own JSON Schema document. It runs through two `just` recipes, with a dry run that writes nothing:
 
+Build once, and create the output folder before you run them:
+
 ```bash
-just schemas-generate <output-dir>   # write the schema files
-just schemas-dry-run  <output-dir>   # show what would change, write nothing
+git clone https://github.com/Labs64/labs64.io-commons.git
+mvn -B -f labs64.io-commons/pom.xml install -DskipTests -Drevision=0.1.7
+git clone https://github.com/Labs64/labs64.io-payment-gateway.git && cd labs64.io-payment-gateway
+mvn -B install -DskipTests -pl payment-gateway-api -am
+mkdir -p ../schemas-out
+just schemas-dry-run ../schemas-out    # preview, writes nothing
+just schemas-generate ../schemas-out   # write the schema files
 ```
 
 ```text

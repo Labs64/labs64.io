@@ -14,6 +14,7 @@ tags:
   - Data Quality
   - Spring Boot
   - ClickHouse
+last_modified_at: 2026-12-12
 ---
 
 Every audit event answers the question "when?", but there are two different "whens": when the action happened, and when the audit system heard about it. Mix them up and your analytics go wrong quietly: a backfill of two years of history lands in today's chart, and a publisher with a wrong clock writes rows that are deleted the moment they arrive.
@@ -26,6 +27,10 @@ This post explains how [AuditFlow](/products/auditflow/), the Labs64.IO audit pi
 - which jobs belong to each timestamp,
 - why a client-supplied timestamp needs bounds, and how to choose them,
 - why validation should run before quota and queueing.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-auditflow](https://github.com/Labs64/labs64.io-auditflow){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: event time and processing time
 

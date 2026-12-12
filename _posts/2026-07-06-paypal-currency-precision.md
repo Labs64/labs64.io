@@ -15,6 +15,7 @@ tags:
   - Java
   - BigDecimal
   - Testing
+last_modified_at: 2026-12-12
 ---
 
 Your payment integration passes its tests for US dollars (3000 cents become "30.00"), for euros, even for Tunisian dinars with their three decimals (1234 becomes "1.234"). Then the first Japanese customer buys a 3000-yen item, and you send PayPal "30.00". PayPal answers with an error, because yen has no decimals at all.
@@ -27,6 +28,11 @@ This post explains how the [Labs64.IO Payment Gateway](/products/payment-gateway
 - why the conversion back to a provider's format is where bugs hide,
 - which currencies PayPal treats differently from ISO 4217,
 - how to convert exactly, fail loudly, and test what goes over the wire.
+
+**Before you start**
+
+- The Java blocks are excerpts from [labs64.io-payment-gateway](https://github.com/Labs64/labs64.io-payment-gateway){:target="_blank"}{:rel="noopener nofollow"}.
+- To run it you need JDK 25, Maven and the parent POM from `labs64.io-commons`, installed with the version that the module's `pom.xml` names in `<parent>` (0.1.7 at the time of writing).
 
 ## Background: money as minor units
 
@@ -105,8 +111,10 @@ A unit test only proves the conversion. A Robot Framework case, `Create zero-dec
 To run the unit tests:
 
 ```bash
+git clone https://github.com/Labs64/labs64.io-commons.git
+mvn -B -f labs64.io-commons/pom.xml install -DskipTests -Drevision=0.1.7
 git clone https://github.com/Labs64/labs64.io-payment-gateway.git && cd labs64.io-payment-gateway
-mvn -B -pl payment-gateway-providers/paypal -am test -Dtest=PaypalMoneyConverterTest
+mvn -B -pl payment-gateway-providers/paypal -am test -Dtest=PaypalMoneyConverterTest -Dsurefire.failIfNoSpecifiedTests=false
 ```
 
 A related guard came with the same work: after approval, PayPal sends the buyer back with a `token` parameter, which is the PayPal order ID. The provider now compares it with the order ID stored on the transaction before capturing, so a callback for a different order, from a stray tab or a crafted URL, never leads to a capture attempt.

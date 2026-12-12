@@ -16,11 +16,16 @@ tags:
   - CI/CD
   - DevOps
   - Tools
+last_modified_at: 2026-12-12
 ---
 
 As developers working with Kubernetes, Helm charts are indispensable for packaging and deploying applications. However, maintaining up-to-date documentation and ensuring valid `values.yaml` files can be a tedious and error-prone process. This article introduces two powerful tools that can automate these tasks, making your Helm chart development more efficient and developer-friendly: `helm-docs` for documentation generation and `helm schema` for JSON schema generation and validation.
 
 We'll demonstrate how to integrate these tools into your development workflow with practical examples, focusing on a typical setup.
+
+**Before you start**
+
+- Docker (for `helm-docs`), Helm, and a folder with your charts. Run the commands from the repository root.
 
 ## Why Automate Helm Chart Documentation and Schema Generation?
 
@@ -64,24 +69,25 @@ You can simply run this command from your project root, and `helm-docs` will aut
 First, you need to install the `helm schema` plugin:
 
 ```bash
-helm plugin install https://github.com/losisin/helm-values-schema-json.git
+# Helm 4 (on Helm 3, leave out --verify=false)
+helm plugin install https://github.com/losisin/helm-values-schema-json.git --verify=false
 ```
 
-On Helm 4.2 and later, plugin signature verification is on by default, so installing from a git URL can fail; see [helm-docs vs helm-schema](/blog/2026/12/21/helm-docs-vs-helm-schema/) for the options.
+Helm 4 verifies plugin signatures by default, which a git URL cannot satisfy, hence the flag. See [helm-docs vs helm-schema](/blog/2026/12/21/helm-docs-vs-helm-schema/) for the options.
 
 ### Usage Example
 
 Similarly, you can add a `generate-schema` target to your CI pipelines to automate the schema generation:
 
 ```bash
-helm schema --values charts/authgateway/values.yaml --output charts/authgateway/values.schema.json
-helm schema --values charts/auditflow/values.yaml --output charts/auditflow/values.schema.json
+(cd charts/authgateway && helm schema -f values.yaml -o values.schema.json)
+(cd charts/auditflow && helm schema -f values.yaml -o values.schema.json)
 ```
 
 **Explanation:**
 
-* `helm schema --values charts/authgateway/values.yaml`: Specifies the `values.yaml` file from which to infer the JSON schema.
-* `--output charts/authgateway/values.schema.json`: Defines the output path for the generated JSON schema file.
+* `-f values.yaml`: Specifies the `values.yaml` file from which to infer the JSON schema.
+* `-o values.schema.json`: Defines the output file. Both paths are relative to the chart folder, which is why each command runs inside it.
 
 Now, running the above commands you will get created `values.schema.json` files for your specified charts. This schema can then be used by IDEs (like *VS Code* with the YAML extension) for auto-completion and validation, or by CI/CD pipelines to ensure `values.yaml` files are correctly structured before deployment.
 

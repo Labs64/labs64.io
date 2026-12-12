@@ -14,6 +14,7 @@ tags:
   - ClickHouse
   - Retries
   - Dead Letter Queue
+last_modified_at: 2026-12-12
 ---
 
 A common requirement in audit and compliance systems: keep the original event in cheap, immutable storage such as S3, and also put a searchable row into an analytics database that **points to** that archived object. The second write depends on the result of the first: you only know the object's key after the archive has written it.
@@ -26,6 +27,10 @@ This post shows how [AuditFlow](/products/auditflow/), the Labs64.IO audit pipel
 - how ordered steps pass a result from one destination to the next,
 - how carrying progress with the message makes retries resume at the failed step,
 - how to stop publishers from forging the data passed between steps.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-auditflow](https://github.com/Labs64/labs64.io-auditflow){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: pipelines, transformers and sinks
 
@@ -87,6 +92,8 @@ public static final String CONTEXT = "x-auditflow-context";
 Both headers survive every re-publish path: retry, deferral and DLQ replay. A unit test covers the replay case (`aDlqReplayResumesAtTheFailedStep`), and the end-to-end suite checks that a delivery whose second step fails lands in the DLQ with `stepsDone: 1`.
 
 Because `context` is a field on the event, a publisher could try to fake what an earlier step "returned". Two guards prevent that: ingest rejects any event with a non-empty `context` with `400` (an empty object, which generated clients send, is accepted and dropped), and AuditFlow never writes `context` when it serializes an event.
+
+With the [AuditFlow quick start](https://labs64.io/docs/modules/auditflow/#quick-start) running, you can see the rejection:
 
 ```bash
 curl -sS -i -X POST http://localhost:8080/audit/publish \

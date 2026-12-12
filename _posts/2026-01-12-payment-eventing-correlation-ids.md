@@ -14,6 +14,7 @@ tags:
   - Observability
   - Webhooks
   - Spring Boot
+last_modified_at: 2026-12-12
 ---
 
 When a payment goes wrong, the first question from support is rarely "what broke?". It is "where is this payment now, and what happened to it?". Answering that means following one payment across several separate requests: the API call that created it, the call that paid it, and the webhook the payment provider sends minutes later. If each of those has its own ID in the logs, the story falls apart.
@@ -26,6 +27,10 @@ This post explains how the [Labs64.IO Payment Gateway](/products/payment-gateway
 - why provider webhooks break that approach,
 - a simple pattern to store and restore the ID across asynchronous callbacks,
 - how to carry the same ID into audit events without letting auditing block payments.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-payment-gateway](https://github.com/Labs64/labs64.io-payment-gateway){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: what a correlation ID does
 
@@ -138,7 +143,7 @@ Creating and fetching one payment with `X-Correlation-ID: trace-demo-42` on the 
 3. When the callback arrives, verify it, find the entity, and restore the stored ID before any work.
 4. Send side effects such as audit events after commit, asynchronously, and never let them fail the main operation.
 
-To try it, start the [Payment Gateway quick start](https://labs64.io/docs/modules/payment-gateway/#try-a-payment-with-docker), add `-H "X-Correlation-ID: trace-demo-42"` when creating the payment, then search the logs:
+To try it, start the [Payment Gateway quick start](https://labs64.io/docs/modules/payment-gateway/#try-a-payment-with-docker), add `-H "X-Correlation-ID: trace-demo-42"` when creating the payment, then search the logs (run this in the cloned repository folder, while the quick start stack is up):
 
 ```bash
 docker compose -f docker-compose.images.yml logs payment-gateway | grep '"correlationId":"trace-demo-42"'

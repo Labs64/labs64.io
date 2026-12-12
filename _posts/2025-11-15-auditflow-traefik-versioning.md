@@ -14,6 +14,7 @@ tags:
   - OpenAPI
   - Helm
   - AuditFlow
+last_modified_at: 2026-12-12
 ---
 
 Most HTTP APIs carry a version in the URL: `/api/v1/orders`, `/v2/customers`. It looks harmless, but that short string ends up in many places: in every client, in the OpenAPI spec, in every controller annotation and in the routing rules in front of the service. When version 2 arrives, all of them have to move together, and anything that is missed returns a 404.
@@ -26,6 +27,10 @@ This post shows how the [Labs64.IO Ecosystem](/architecture/) keeps that cost lo
 - why it matters *which component* owns the version prefix,
 - how to move the prefix out of your code and into the gateway, with OpenAPI, Helm and the Kubernetes Gateway API,
 - what still needs checking after the move.
+
+**Before you start**
+
+- To run the commands: Git and Helm. No cluster is needed; `helm template` only renders.
 
 ## Background: three ways to version an API
 
@@ -142,6 +147,7 @@ To see the rendered route yourself:
 
 ```bash
 git clone https://github.com/Labs64/labs64.io-helm-charts.git && cd labs64.io-helm-charts
+helm dependency build charts/auditflow
 helm template af charts/auditflow --set gateway.enabled=true \
   --api-versions gateway.networking.k8s.io/v1 --api-versions traefik.io/v1alpha1
 ```

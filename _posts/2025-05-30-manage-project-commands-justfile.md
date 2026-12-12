@@ -19,6 +19,7 @@ tags:
   - scripting
   - tools
   - utilities
+last_modified_at: 2026-12-12
 ---
 
 As developers, we all have those small scripts we write to automate common tasks: `build.sh`, `run_tests.cmd`, `deploy.sh`, and so on. They live in our project's root, and while they get the job done, they can become a collection of scattered, undocumented, and sometimes platform-specific commands.
@@ -28,6 +29,10 @@ What if there was a better way? A single, readable, and cross-platform file that
 This is where `just` comes in. It’s a modern command runner that uses a `justfile` to simplify and standardize your project's workflow. Think of it as a simpler, more developer-friendly alternative to `make`.
 
 A `justfile` is a plain text file (named `justfile` or `Justfile`) in your project's root directory. Inside, you define "recipes," which are named commands you can run.
+
+**Before you start**
+
+- [just](https://github.com/casey/just){:target="_blank"}{:rel="noopener nofollow"} installed. The first example assumes a Maven project with a Dockerfile and push access to your own image registry (replace `labs64.io/auditflow`).
 
 **Simple Example:**
 
@@ -69,6 +74,7 @@ Shell scripts can be a pain on different operating systems. A `justfile` helps a
 
 **Example with arguments and cross-platform commands:**
 
+{% raw %}
 ```just
 # Use PowerShell on Windows only
 [windows]
@@ -87,6 +93,7 @@ clean:
 clean:
   rm -rf bin obj
 ```
+{% endraw %}
 
 Now, `just greet "Labs64.IO"` works on any system, and `just clean` runs the correct command for your OS.
 

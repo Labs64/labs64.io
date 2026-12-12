@@ -13,6 +13,7 @@ tags:
   - Code Generation
   - API Design
   - Contract-Driven Development
+last_modified_at: 2026-12-12
 ---
 
 When security code is generated from a contract, every field in that contract is an instruction. If one field means two different things, the generator has to guess which one you meant, and the guess is invisible in code review. In access control, an invisible guess is how a check quietly disappears.
@@ -25,6 +26,10 @@ This post describes such a case in the Labs64.IO authorization extension, `x-lab
 - the difference between a *resource type* and a *resource reference* in authorization,
 - how to make a build fail on an invalid combination, with a pinned error message,
 - how to migrate a spec without a silent change of meaning.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-payment-gateway](https://github.com/Labs64/labs64.io-payment-gateway){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: type and reference
 

@@ -19,9 +19,14 @@ tags:
   - Custom Resource
   - Custom Resource Definition
   - CRD
+last_modified_at: 2026-12-12
 ---
 
 Traefik is a powerful cloud-native ingress controller that uses **Middleware** to modify requests before they're sent to your services. Middleware can handle crucial tasks like authentication, rate limiting, and header manipulation. By using Helm charts to manage your Traefik configuration, you gain a declarative, version-controlled, and reusable approach that's perfect for a microservice environment.
+
+**Before you start**
+
+- A cluster with Traefik and its CRDs. The blocks are excerpts from [labs64.io-helm-charts](https://github.com/Labs64/labs64.io-helm-charts){:target="_blank"}{:rel="noopener nofollow"}; install the chart rather than copying single templates.
 
 ## Understanding the Helm Chart Workflow
 

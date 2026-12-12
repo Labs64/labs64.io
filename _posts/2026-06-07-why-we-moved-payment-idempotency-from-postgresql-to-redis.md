@@ -15,6 +15,7 @@ tags:
   - Lua
   - API Design
   - Spring Boot
+last_modified_at: 2026-12-12
 ---
 
 A client retry, a network blip or a load balancer timeout must never charge a customer twice. The client cannot know whether its first "pay" request reached the server before the connection dropped, so it sends it again. Whether that second request becomes a second charge is entirely up to the server.
@@ -27,6 +28,10 @@ This post explains the standard defence, the **idempotency key**, and how the [L
 - why Redis fits this better than a database table,
 - how two atomic scripts implement the whole state machine without locks,
 - how an owner token makes timeout takeover safe.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-payment-gateway](https://github.com/Labs64/labs64.io-payment-gateway){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: the idempotency key
 
@@ -101,7 +106,7 @@ Two timers do different jobs: the TTL (`IDEMPOTENCY_REDIS_TTL`, default 3 hours)
 
 ## The outcome
 
-Through the real API (the [Payment Gateway quick start](https://labs64.io/docs/modules/payment-gateway/#try-a-payment-with-docker) uses the NoOp provider, so no PSP account is needed), paying the same payment twice with one key:
+Through the real API (the [Payment Gateway quick start](https://labs64.io/docs/modules/payment-gateway/#try-a-payment-with-docker) uses the NoOp provider, so no PSP account is needed), paying the same payment twice with one key. First run steps 1 and 2 of that quick start in the same shell: they define `api` and `$PAYMENT`:
 
 ```bash
 for i in 1 2; do
@@ -126,7 +131,7 @@ Two calls, one transaction. Reusing the key with a different body returns `409` 
 | Concurrency control | row locks | atomic scripts |
 | Settings | five | two |
 
-You can also run the scripts alone against a throwaway Valkey (a Redis-compatible server); they live in `payment-gateway-be/src/main/resources/redis/idempotency/`:
+You can also run the scripts alone against a throwaway Valkey (a Redis-compatible server); they live in `payment-gateway-be/src/main/resources/redis/idempotency/`. Run these from that folder in a clone of the repository:
 
 ```bash
 docker run -d --rm --name idem-demo valkey/valkey:8-alpine

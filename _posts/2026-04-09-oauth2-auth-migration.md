@@ -14,6 +14,7 @@ tags:
   - Multi-Tenancy
   - API Security
   - Contract-Driven Development
+last_modified_at: 2026-12-12
 ---
 
 In most codebases, the rule "only callers with the `payment:read` scope may list payments" lives in a controller annotation or a security configuration class. The API documentation does not show it, the gateway does not know it, and the tests have to discover it. When a reviewer looks at a new endpoint, they read the spec, but the access rule is somewhere else entirely.
@@ -26,6 +27,10 @@ This post shows how the [Labs64.IO Ecosystem](/architecture/) moved that rule in
 - how a small OpenAPI extension describes tenant and scope requirements,
 - how one build step turns it into Java annotations, policies and gateway routes,
 - how the runtime enforces it without the service ever touching a token.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-payment-gateway](https://github.com/Labs64/labs64.io-payment-gateway){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: contract-first, but without the security part
 

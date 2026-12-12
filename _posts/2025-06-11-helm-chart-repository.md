@@ -15,10 +15,16 @@ tags:
   - DevOps
   - CI/CD
   - Deployment
+last_modified_at: 2026-12-12
 ---
 
 The labs64.io-helm-charts repository is a curated collection of Helm charts aimed at deploying Labs64.IO microservices and their supporting infrastructure.
 Built with modularity, maintainability, and DevOps automation in mind, it offers a reusable, scalable Kubernetes deployment system for both internal and third-party applications.
+
+**Before you start**
+
+- Git, [Helm](https://helm.sh/){:target="_blank"}{:rel="noopener nofollow"} and, for the deployment step, [just](https://github.com/casey/just){:target="_blank"}{:rel="noopener nofollow"}, Docker and k3d.
+- This post describes the repository as it was in June 2025. Third-party configuration has since moved to `overrides/` (see [the override strategy](/blog/2025/06/24/helm-charts-override-strategy/)); the commands below match the current repository.
 
 ## Repository Structure Overview
 
@@ -57,13 +63,13 @@ auditflow:
         name: 'logs'
         enabled: true
         transformer:
-        container: true
+          container: true
         processors:
           - name: 'zero'
             processor: 'logging_processor'
             clazz: 'io.labs64.audit.processors.LoggingProcessor'
             properties:
-            level: 'DEBUG'
+              level: 'DEBUG'
 ```
 
 This snippet configures a sidecar-based transformer pipeline for audit logs, with chained processors to log, transform, and forward data to the log, OpenSearch or Loki.
@@ -142,13 +148,14 @@ cd labs64.io-helm-charts
 ### Inspect charts
 
 ```bash
-helm template charts/auditflow -f values.yaml
+helm dependency build charts/auditflow
+helm template charts/auditflow
 ```
 
 ### Deploy using Just
 
 ```
-just helm-install-all
+just up   # creates a local k3d cluster and deploys the stack
 ```
 
 ## Conclusion

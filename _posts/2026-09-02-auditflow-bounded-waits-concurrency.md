@@ -15,6 +15,7 @@ tags:
   - RabbitMQ
   - Dead Letter Queue
   - Performance
+last_modified_at: 2026-12-12
 ---
 
 A load test against [AuditFlow](/products/auditflow/), the Labs64.IO audit pipeline, ended with 147 events in the dead-letter queue, although nothing in the pipeline was broken. For an audit trail that is the worst kind of failure: every component was healthy, and evidence was still lost.
@@ -27,6 +28,10 @@ This post explains the two concurrency mistakes behind it, both common in event-
 - why "fail fast" is the wrong reaction for a queue consumer that is merely busy,
 - how a bounded wait plus a deferral keeps events out of the dead-letter queue,
 - which settings control this in AuditFlow.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-auditflow](https://github.com/Labs64/labs64.io-auditflow){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: how AuditFlow delivers events
 

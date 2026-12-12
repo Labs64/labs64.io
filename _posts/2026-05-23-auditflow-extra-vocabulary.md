@@ -15,6 +15,7 @@ tags:
   - OpenSearch
   - Loki
   - Python
+last_modified_at: 2026-12-12
 ---
 
 An audit trail is only worth something if people can trust what is in it. Two quiet failures destroy that trust: values that never arrive, and values that were never sent but appear anyway. Both happen easily when events carry free-form fields and a pipeline reshapes them for different storage systems.
@@ -27,6 +28,10 @@ This post explains how [AuditFlow](/products/auditflow/), the Labs64.IO audit pi
 - four rules that keep free-form fields trustworthy across destinations,
 - how to promote your own fields to columns, in code or by configuration,
 - why log stores like Loki need a closed set of labels.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-auditflow](https://github.com/Labs64/labs64.io-auditflow){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: the open `extra` map
 

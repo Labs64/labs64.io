@@ -27,6 +27,11 @@ Spring Cloud Gateway offers three ways to define routes: configuration propertie
 - what to implement for database-backed routes and how a refresh works,
 - how to list the effective routes, and what differs on the WebMVC server.
 
+**Before you start**
+
+- A Spring Boot application with Spring Cloud Gateway (Spring Cloud 2025.1). The WebFlux and MVC examples need different starters (`...-server-webflux` and `...-server-webmvc`) and do not mix in one application.
+- The `curl` calls need `spring-boot-starter-actuator` with the `gateway` endpoint exposed (`management.endpoints.web.exposure.include=gateway` and `management.endpoint.gateway.access=read-only`).
+
 ## Background: three layers of "where routes come from"
 
 Think of routing in layers:
@@ -67,8 +72,8 @@ public RouteLocator customRouteLocator(RouteLocatorBuilder builder) {
     return builder.routes()
         .route(r -> r.path("/image/webp")
             .filters(f -> f.addResponseHeader("X-AnotherHeader", "baz"))
-            .uri("http://httpbin.org:80")
-            .metadata("key", "value"))
+            .metadata("key", "value")
+            .uri("http://httpbin.org:80"))
         .route(r -> r.order(-1)
             .host("**.throttle.org").and().path("/get")
             .uri("http://httpbin.org:80"))
@@ -99,7 +104,7 @@ By default, the auto-configuration registers an `InMemoryRouteDefinitionReposito
 
 ### Part 3: a sketch of the database implementation
 
-The code below shows the shape. It assumes a reactive repository that stores route definitions as JSON; it is an illustration, not tested code.
+The code below shows the shape. It assumes a reactive repository that stores route definitions as JSON; `RouteStore` is an interface you write yourself. The class compiles against Spring Cloud 2025.1.4, but we did not run it against a database.
 
 ```java
 @Component

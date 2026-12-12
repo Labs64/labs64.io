@@ -15,6 +15,7 @@ tags:
   - Multi-Repo
   - Kubernetes
   - Helm
+last_modified_at: 2026-12-12
 ---
 
 Every platform team eventually has the "monorepo or multi-repo" debate. A monorepo gives you one checkout, one toolchain and atomic changes. Separate repositories give each module its own history, release cycle and access rules, which is what you want when modules are adopted and released independently. The price of separate repositories is paid by every new contributor on day one.
@@ -27,6 +28,10 @@ This post shows how Labs64.IO pays that price once, with a small **workspace rep
 - how a task runner with *modules* gives multi-repo projects one entry point,
 - how one file of pinned tool versions keeps laptops and CI identical,
 - how to check consistency *across* repositories automatically.
+
+**Before you start**
+
+- The `just` commands assume the Labs64.IO repositories are cloned side by side next to `labs64.io-workspace`, with Docker, k3d, Helm and Helmfile installed.
 
 ## Background: why Labs64.IO is multi-repo
 

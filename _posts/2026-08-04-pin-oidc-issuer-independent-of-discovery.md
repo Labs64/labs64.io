@@ -15,6 +15,7 @@ tags:
   - Kubernetes
   - Python
   - FastAPI
+last_modified_at: 2026-12-12
 ---
 
 You deploy Keycloak and an API gateway into the same Kubernetes cluster, point the gateway at Keycloak's internal address, and every valid token is rejected with "Invalid issuer". Or worse: everything works, but the decision about *which* tokens your platform trusts is quietly being made by whatever answers a network request.
@@ -27,6 +28,10 @@ This post explains where both problems come from, and how the Labs64.IO [Auth Ga
 - why in-cluster and public addresses produce an issuer mismatch,
 - why the accepted issuer should come from configuration, not from the network,
 - which JWT checks a gateway should always enforce.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-authgateway](https://github.com/Labs64/labs64.io-authgateway){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: OIDC discovery
 

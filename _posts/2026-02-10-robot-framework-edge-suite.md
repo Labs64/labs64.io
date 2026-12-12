@@ -14,6 +14,7 @@ tags:
   - Authorization
   - OpenAPI
   - Cerbos
+last_modified_at: 2026-12-12
 ---
 
 Many integration test suites take shortcuts. To check a side effect, they read a database table, look into a message broker, or call a service on its internal port instead of through the gateway. That is convenient, but it tests something your customers never touch. The suite can be green while the API your customers actually call returns the wrong status code, or lets the wrong caller in.
@@ -26,6 +27,12 @@ This post explains how the Labs64.IO regression suite tests the platform the way
 - how to structure an authorization matrix so a failure can only mean one thing,
 - how to generate one security test per protected endpoint from the API contract,
 - how edge tests and backend tests complement each other.
+
+**Before you start**
+
+- Python 3, Git and `just`.
+- The module repositories cloned next to `labs64.io-tests` under their default names (`labs64.io-auditflow`, `labs64.io-payment-gateway`, ...); each holds its own end-to-end suite.
+- A running Labs64.IO stack to test against, for example `just up` in `labs64.io-helm-charts`. Without it the tests are collected and fail.
 
 ## Background: black-box at the edge
 

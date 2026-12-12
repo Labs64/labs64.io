@@ -14,9 +14,16 @@ tags:
   - Development
   - Local Setup
   - Guide
+last_modified_at: 2026-12-12
 ---
 
 This cheatsheet provides a quick reference for common Kubernetes commands, concepts, and YAML configurations. It's designed to help developers navigate their local and remote Kubernetes clusters efficiently.
+
+**Before you start**
+
+- `kubectl` connected to a cluster you may experiment on, for example a local one from [Run Kubernetes locally](/blog/2025/06/04/local-k8s/).
+- `my-docker-repo/my-app`, `my-app:latest` and `my-api-service` are placeholders. Use your own image and service names (the `nginx` examples run as they are).
+- The Ingress example needs an Ingress controller in the cluster; `minikube service` needs Minikube.
 
 ## Basic Kubernetes Concepts
 
@@ -264,6 +271,7 @@ kind: PersistentVolume
 metadata:
   name: my-pv
 spec:
+  storageClassName: manual # same value on both, so the claim binds to this volume
   capacity:
     storage: 1Gi
   accessModes:
@@ -280,6 +288,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: my-pvc
 spec:
+  storageClassName: manual # same value on both, so the claim binds to this volume
   accessModes:
     - ReadWriteOnce
   resources:
@@ -377,7 +386,7 @@ spec:
   ```
 * **Dry run:** Test a command without actually executing it.
   ```bash
-  kubectl apply -f deployment.yaml --dry-run
+  kubectl apply -f deployment.yaml --dry-run=client
   ```
 * **Force delete (use with caution\!):**
   ```bash

@@ -15,6 +15,7 @@ tags:
   - OpenAPI
   - Multi-Tenancy
   - Microservices
+last_modified_at: 2026-12-12
 ---
 
 In a multi-tenant platform, authorization tends to fall apart into pieces. The gateway checks who may call which endpoint. Each service checks its own business rules. And every query that lists data has a hand-written `WHERE tenant_id = ?` that somebody must remember. When each piece has its own rules and its own engine, one change to a permission means edits in several places, and one forgotten filter means one tenant can see another's data.
@@ -27,6 +28,10 @@ This post shows how Labs64.IO moved from in-process policy evaluation (Cedar, at
 - why one central PDP with several thin PEPs is easier to keep correct,
 - how to generate policies, including a cross-tenant guard, from the API contract,
 - how a PDP can filter list queries instead of only answering yes or no.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-payment-gateway](https://github.com/Labs64/labs64.io-payment-gateway){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: PDP and PEP
 

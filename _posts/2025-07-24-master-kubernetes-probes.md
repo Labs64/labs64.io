@@ -19,11 +19,16 @@ tags:
   - health-checks
   - devops
   - cloud-native
+last_modified_at: 2026-12-12
 ---
 
 When deploying applications on Kubernetes, simply having a container run isn't enough. For true reliability, you need to make sure your application is both **healthy** and **ready** to handle requests. This is where **liveness probes** and **readiness probes** come in. These simple health checks are performed by the Kubelet to manage your container's lifecycle and ensure your service stays available.
 
 This guide uses a practical example from a Helm chart to show you exactly how to configure these probes for a Spring Boot application.
+
+**Before you start**
+
+- A Spring Boot application with `spring-boot-starter-actuator`, and a Helm chart that copies these values into the container spec. The block is not a complete `values.yaml`.
 
 ## Liveness Probe: Is My Application Alive?
 

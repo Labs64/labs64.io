@@ -16,9 +16,16 @@ tags:
   - Microservices
   - Redis
   - API Protection
+last_modified_at: 2026-12-12
 ---
 
 **Rate limiting** is a critical strategy for protecting your backend services from abuse, ensuring fair resource usage, and preventing cascading failures from sudden traffic spikes. **Spring Cloud Gateway** provides a powerful and flexible way to implement this with its `RequestRateLimiter` filter. This filter uses a token bucket algorithm to control traffic, making it an excellent choice for a variety of use cases.
+
+**Before you start**
+
+- Java 17 or newer and a Spring Boot application with the Spring Cloud BOM (`spring-cloud-dependencies`) in `dependencyManagement`; the snippets were built with Spring Boot 4.1.3 and Spring Cloud 2025.1.4.
+- A running Redis, for example `docker run -p 6379:6379 redis:alpine`.
+- A backend to protect. In the example it listens on `localhost:8080`, so start the gateway on another port (`server.port=8090`).
 
 ## How the Token Bucket Algorithm Works
 
@@ -47,7 +54,7 @@ You'll need `spring-cloud-starter-gateway` for the gateway itself and `spring-bo
 ```xml
 <dependency>
     <groupId>org.springframework.cloud</groupId>
-    <artifactId>spring-cloud-starter-gateway</artifactId>
+    <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
 </dependency>
 <dependency>
     <groupId>org.springframework.boot</groupId>
@@ -86,10 +93,8 @@ public class IpAddressKeyResolver implements KeyResolver {
     @Override
     public Mono<String> resolve(ServerWebExchange exchange) {
         // Resolve the client's IP address from the request's remote address.
-        return Mono.justOrEmpty(
-                exchange.getRequest().getRemoteAddress()
-                        .map(InetSocketAddress::getHostString)
-        );
+        return Mono.justOrEmpty(exchange.getRequest().getRemoteAddress())
+                .map(InetSocketAddress::getHostString);
     }
 }
 ```
@@ -105,21 +110,23 @@ Now, apply the `RequestRateLimiter` filter to a specific route in your `applicat
 spring:
   cloud:
     gateway:
-      routes:
-        - id: auditflow_service_route
-          uri: http://localhost:8080 # The URI of your backend service
-          predicates:
-            - Path=/api/v1/audit/**
-          filters:
-            - name: RequestRateLimiter
-              args:
-                # Reference to the KeyResolver bean we defined earlier.
-                key-resolver: "#{@ipAddressKeyResolver}"
+      server:
+        webflux:
+          routes:
+            - id: auditflow_service_route
+              uri: http://localhost:8080 # The URI of your backend service
+              predicates:
+                - Path=/api/v1/audit/**
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    # Reference to the KeyResolver bean we defined earlier.
+                    key-resolver: "#{@ipAddressKeyResolver}"
 
-                # The rate limiter configuration.
-                redis-rate-limiter.replenishRate: 10 # 10 tokens per second
-                redis-rate-limiter.burstCapacity: 20 # Allows for a burst of 20 requests
-                redis-rate-limiter.requestedTokens: 1 # Default, but good to be explicit
+                    # The rate limiter configuration.
+                    redis-rate-limiter.replenishRate: 10 # 10 tokens per second
+                    redis-rate-limiter.burstCapacity: 20 # Allows for a burst of 20 requests
+                    redis-rate-limiter.requestedTokens: 1 # Default, but good to be explicit
 ```
 
 In this example, the route `/api/v1/audit/**` will be limited. Each unique IP address can make **10 requests per second**, with the ability to handle a **burst of up to 20 requests**.

@@ -30,6 +30,12 @@ Spring Cloud Gateway has three built-in answers, depending on the server flavour
 
 If you want the original Redis walkthrough, see [Protecting your APIs with RequestRateLimiter](/blog/2025/07/14/protect-api-with-requestratelimiter/).
 
+**Before you start**
+
+- A Spring Boot application with Spring Cloud Gateway 2025.1 and a backend of your own in place of `https://example.org`.
+- Redis for the `redis-rate-limiter`. The Bucket4j variant needs the Bucket4j library and an `AsyncProxyManager` bean instead.
+- The Java example is for the MVC server (`spring-cloud-starter-gateway-server-webmvc`) and also needs Bucket4j at run time.
+
 ## Background: the token bucket in one picture
 
 All three limiters use the **token bucket algorithm**. Imagine a bucket that holds tokens. Each request takes tokens out; the bucket is refilled at a steady rate; an empty bucket means the request is rejected with HTTP 429 (Too Many Requests) by default. The size of the bucket allows short bursts, and the refill rate sets the long-run average.

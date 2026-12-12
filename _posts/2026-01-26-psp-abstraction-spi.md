@@ -15,6 +15,7 @@ tags:
   - Stripe
   - PayPal
   - Spring Boot
+last_modified_at: 2026-12-12
 ---
 
 Almost every business that sells online ends up with more than one payment service provider (PSP): Stripe for cards in one market, PayPal because customers ask for it, a local provider for a specific country. If every new PSP means editing the payment core, the error handling and the tenant logic, each provider makes the next one harder, and the core slowly turns into a collection of special cases.
@@ -27,6 +28,10 @@ This post shows how the [Labs64.IO Payment Gateway](/products/payment-gateway/) 
 - how to keep the mandatory contract to two methods, with optional capabilities on top,
 - where to draw the line between the payment core and a provider adapter,
 - how providers register themselves and how tenants switch them on without code.
+
+**Before you start**
+
+- The Java, Python and configuration blocks in this post are excerpts from [labs64.io-payment-gateway](https://github.com/Labs64/labs64.io-payment-gateway){:target="_blank"}{:rel="noopener nofollow"}, shortened for reading. They are not standalone programs: to run them, build the repository. Commands you can run yourself are introduced as such in the text.
 
 ## Background: what an SPI is
 
@@ -109,8 +114,12 @@ The Stripe and PayPal modules each ship a Spring Boot auto-configuration that cr
 
 A module on the classpath makes a provider *available*. A tenant *enables* it by saving a provider record with `provider`, `active`, a display name and a `config` map stored as JSON:
 
+With the [Payment Gateway quick start](https://labs64.io/docs/modules/payment-gateway/#try-a-payment-with-docker) running, save the provider like this. The `X-Auth-*` headers stand in for the identity that the platform gateway normally adds:
+
 ```bash
 curl -s -X POST localhost:8080/payment-providers \
+  -H "X-Auth-User: demo-user" -H "X-Auth-Tenant: demo" -H "X-Request-ID: demo" \
+  -H "X-Auth-Scopes: payment-provider:write" \
   -H "Content-Type: application/json" \
   -d '{"provider":"noop","active":true}'
 ```

@@ -15,6 +15,7 @@ tags:
   - Concurrency
   - Auth Gateway
   - Performance
+last_modified_at: 2026-12-12
 ---
 
 During load testing, Kubernetes started restarting every replica of a Python service, one after another. The service was not crashing and not out of memory; its health endpoint simply stopped answering in time. The cause was a single keyword, and the fix was to delete it.
@@ -27,6 +28,10 @@ This post explains what happened in the Labs64.IO [Auth Gateway](/products/auth-
 - why one blocking call can make a healthy pod fail its liveness probe,
 - a one-minute experiment that shows the effect,
 - how to write a test that keeps the fix from regressing.
+
+**Before you start**
+
+- Python 3 and `curl`. Port 8000 free.
 
 ## Background: `async def` and `def` in FastAPI
 
@@ -109,10 +114,13 @@ async def health():
 ```
 
 ```bash
+python3 -m venv .venv && . .venv/bin/activate
 pip install fastapi uvicorn
 uvicorn app:app --port 8000 &
+sleep 2   # give the server time to start
 curl -s http://localhost:8000/work --max-time 1 > /dev/null &
-curl -s -w "%{http_code} in %{time_total}s\n" http://localhost:8000/health --max-time 3
+curl -s -w " %{http_code} in %{time_total}s\n" http://localhost:8000/health --max-time 3
+kill %1   # stop the server before you try the other variant
 ```
 
 | Handler for `/work` | `/health` while `/work` runs |

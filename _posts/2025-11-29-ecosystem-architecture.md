@@ -15,6 +15,7 @@ tags:
   - Auth Gateway
   - OIDC
   - Bring Your Own Infrastructure
+last_modified_at: 2026-12-12
 ---
 
 "Platform" is an overloaded word. For some vendors it means a monolith with feature flags: you take all of it or nothing. For others it means a pile of microservices that you wire together yourself, paying for authentication, routing and configuration again for every service. Neither is a good deal if you only need one capability today and want to add more later.
@@ -27,6 +28,11 @@ This post explains the middle path that the [Labs64.IO Ecosystem](/architecture/
 - how standalone Helm charts and one shared library chart make modules independently installable,
 - what infrastructure you bring yourself, and how to check it before installing,
 - how a shared gateway turns independent modules into one platform, and what that costs.
+
+**Before you start**
+
+- A Kubernetes cluster and Helm.
+- For AuditFlow alone: a RabbitMQ broker and a Redis-compatible store (Valkey or Redis) that the cluster can reach, and a broker user for AuditFlow.
 
 ## Background: monolith, microservices or modules?
 
@@ -55,12 +61,28 @@ All of them depend on one shared **library chart**, `chart-libs`. A Helm library
 
 ![Labs64.IO modules as standalone Helm charts on one shared library chart](/img/blog/ecosystem-architecture-modules.png "Labs64.IO modules as standalone Helm charts on one shared library chart"){:class="blog-center"}
 
-You can start with just one:
+You can start with just one. Save this as `auditflow-values.yaml`, with your own hosts and broker user:
+
+```yaml
+global:
+  rabbitmq:
+    host: rabbitmq.infra.svc.cluster.local
+    port: 5672
+  redis:
+    host: redis.infra.svc.cluster.local
+    port: 6379
+secrets:
+  data:
+    SPRING_RABBITMQ_USERNAME: YOUR_BROKER_USER
+    SPRING_RABBITMQ_PASSWORD: YOUR_BROKER_PASSWORD
+```
+
+Then install:
 
 ```bash
 helm repo add labs64io https://labs64.github.io/labs64.io-helm-charts
 helm repo update
-helm upgrade --install auditflow labs64io/auditflow -n labs64io -f auditflow-values.yaml
+helm upgrade --install auditflow labs64io/auditflow -n labs64io --create-namespace -f auditflow-values.yaml
 ```
 
 The [Kubernetes deployment guide](https://labs64.io/docs/getting-started/deploy-to-kubernetes.html) calls this Route C: adopt one capability, add the rest later.
@@ -83,7 +105,20 @@ That is a list of capabilities, not products. The platform plugs into the databa
 
 ![What you bring: DNS and TLS, an OIDC provider, a message broker, a Redis-compatible store and PostgreSQL for the modules on your Kubernetes cluster](/img/blog/ecosystem-architecture-you-bring.png "What you bring to a Labs64.IO deployment"){:class="blog-center"}
 
-The most common first-install failure is not a software bug but a closed firewall port, a wrong password or a DNS name that does not resolve inside the cluster. The `preflight` chart catches those first. It runs one short job that tries each dependency (a TCP connection to the broker, a PostgreSQL login, a Redis `PING` and an OIDC token request) and completes only if every check passes:
+The most common first-install failure is not a software bug but a closed firewall port, a wrong password or a DNS name that does not resolve inside the cluster. The `preflight` chart catches those first. It runs one short job that tries each dependency (a TCP connection to the broker, a PostgreSQL login, a Redis `PING` and an OIDC token request) and completes only if every check passes. Save the checks you need as `my-endpoints.yaml` (`postgresql` and `oidc` checks are available too, see `helm show values labs64io/preflight`):
+
+```yaml
+checks:
+  rabbitmq:
+    enabled: true
+    host: rabbitmq.infra.svc.cluster.local
+    port: 5672
+  redis:
+    enabled: true
+    host: redis.infra.svc.cluster.local
+    port: 6379
+```
+
 
 ```bash
 helm install preflight labs64io/preflight -n labs64io --create-namespace -f my-endpoints.yaml
