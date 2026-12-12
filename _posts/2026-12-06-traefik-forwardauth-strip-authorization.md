@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Traefik forwardAuth: remove the Authorization header"
-description: "Traefik forwardAuth still sends the bearer token to your backend. Remove the Authorization header with a chain middleware. Tested on Traefik 3.7 and 3.8."
+description: "Traefik forwardAuth still sends the bearer token to your backend. Remove the Authorization header with a chain middleware. Runnable demo, tested on Traefik 3.8.2."
 author:
   name: Labs64.IO Ecosystem
   url: https://labs64.io
@@ -17,6 +17,7 @@ tags:
   - Security
 sitemap:
   images:
+    - /img/blog/forwardauth-strip-before-after.png
     - /img/blog/forwardauth-strip-sequence.png
     - /img/blog/forwardauth-strip-placement.png
 ---
@@ -25,24 +26,27 @@ You put Traefik `forwardAuth` in front of a service. The auth server checks the 
 
 **The short answer:** `forwardAuth` on its own does not remove the header. Put `forwardAuth` and a `headers` middleware that sets `Authorization: ""` into one `chain` middleware, in that order. Traefik authenticates first and deletes the header second.
 
-This post shows the fix on a small cluster you can run yourself, compares the other places you might try to remove the header, and shows how the [Labs64.IO Helm charts](https://github.com/Labs64/labs64.io-helm-charts){:target="_blank"}{:rel="noopener nofollow"} apply and test it. It is written for platform engineers, chart authors and security reviewers who run Traefik with the Kubernetes Gateway API. We ran the demo and the variants in November 2026 on Traefik v3.7.18 and v3.8.0.
+This post shows the fix on a small cluster you can run yourself, compares the other places you might try to remove the header, and shows how the [Labs64.IO Helm charts](https://github.com/Labs64/labs64.io-helm-charts){:target="_blank"}{:rel="noopener nofollow"} apply and test it. It is written for platform engineers, chart authors and security reviewers who run Traefik with the Kubernetes Gateway API. We ran the demo and every variant in December 2026 on Traefik v3.8.2.
 
-**After reading, you will know:**
+## Key takeaways
 
-- why the token keeps travelling after a successful `forwardAuth`,
-- two ways to remove it with Traefik middleware,
-- when a Gateway API `RequestHeaderModifier` can do the job and when it cannot,
-- how to check what your backend really receives.
+- **Authentication is not removal.** A request that passes `forwardAuth` can still carry its token.
+- **Order is the fix.** Check first and delete second, bundled in one `chain`.
+- **One native header filter per rule.** If it already runs before authentication, it cannot also clean up afterwards.
+- **Ask the backend.** Test what it received, with a positive control.
+- **Test filter order on your own controller.** We had described it too broadly until we measured it.
 
 ## Background: authenticate at the edge, pass on identity
 
-[`forwardAuth`](https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/forwardauth/){:target="_blank"}{:rel="noopener nofollow"} hands the access decision to another service. A 2XX answer lets the request continue. Any other answer goes back to the client. The `authResponseHeaders` option copies chosen headers from the auth response onto the forwarded request.
+[`forwardAuth`](https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/forwardauth/){:target="_blank"}{:rel="noopener nofollow"} hands the access decision to another service. A 2XX answer lets the request continue. Any other answer goes back to the client. The `authResponseHeaders` option copies chosen headers from the auth response onto the forwarded request.
 
 In the Labs64.IO Ecosystem, the [Auth Gateway](/products/auth-gateway/) is that auth service. It verifies the token, applies the access policy and answers with `X-Auth-User`, `X-Auth-Scopes`, `X-Auth-Tenant` and `X-Request-ID`. Modules read those headers instead of parsing tokens, as described in [Verify once at the edge](/blog/2026/02/25/trusted-header-contract/). The design rule is that **a module never sees the caller's JWT**. A service that never receives a token cannot log it, leak it or replay it.
 
 ## The problem: the token went all the way through
 
 `forwardAuth` reads the `Authorization` header to make its decision, and in the usual configuration it leaves that header on the request. Listing identity headers in `authResponseHeaders` changes those headers only.
+
+![Two request paths compared. With forwardAuth alone the backend receives both Authorization and X-Auth-User. With a removal step after forwardAuth it receives only X-Auth-User](/img/blog/forwardauth-strip-before-after.png "What the backend receives, before and after"){:class="blog-center"}
 
 We [found this with a live request](https://github.com/Labs64/labs64.io-helm-charts/pull/145){:target="_blank"}{:rel="noopener nofollow"} through a local cluster: the full bearer token arrived at the module. No module read the header, so nothing failed. That is why this kind of gap is easy to miss. Every request succeeds, and nothing tells you what a backend was handed.
 
@@ -52,13 +56,13 @@ We [found this with a live request](https://github.com/Labs64/labs64.io-helm-cha
 
 ### Step 1: reproduce it on a throwaway cluster
 
-You need Docker, [`k3d`](https://k3d.io/){:target="_blank"}{:rel="noopener nofollow"}, `kubectl`, `helm` and `curl`. We used Traefik chart 42.4.0 (Traefik v3.7.18), Gateway API v1.6.3 and k3s v1.35.5. Note that `k3d cluster create` switches your current `kubectl` context to the new cluster.
+You need Docker, [`k3d`](https://k3d.io/){:target="_blank"}{:rel="noopener nofollow"}, `kubectl`, `helm` and `curl`. We used k3d v5.9.0, Traefik chart 43.2.0 running Traefik v3.8.2, Gateway API v1.7.0 and k3s v1.37.3. Note that `k3d cluster create` switches your current `kubectl` context to the new cluster. The chart bundles Traefik v3.8.1, so choosing v3.8.2 makes Helm warn about a non-standard image tag; that is expected here.
 
 ```bash
-k3d cluster create fa-demo --image rancher/k3s:v1.35.5-k3s1 \
+k3d cluster create fa-demo --image rancher/k3s:v1.37.3-k3s1 \
   --k3s-arg "--disable=traefik@server:0"
 kubectl apply --server-side \
-  -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.3/standard-install.yaml
+  -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
 
 cat > traefik-values.yaml <<'EOF'
 providers:
@@ -73,30 +77,39 @@ gateway:
         from: All
 EOF
 
-helm repo add traefik https://traefik.github.io/charts
-helm repo update traefik
-helm install traefik traefik/traefik --version 42.4.0 \
+helm install traefik traefik --repo https://traefik.github.io/charts \
+  --version 43.2.0 --set image.tag=v3.8.2 \
   -n traefik --create-namespace -f traefik-values.yaml --wait
 ```
 
-Save the next file as `demo.yaml`. [`whoami`](https://github.com/traefik/whoami){:target="_blank"}{:rel="noopener nofollow"} prints every header it receives. A few lines of nginx stand in for the auth service and accept one hard-coded token. That is enough to watch headers move. Never deploy it as real authentication.
+The demo needs an auth service and a backend. One short Python program, standard library only, plays both: `/auth` accepts a single hard-coded token, and every other path prints the headers it received. That is enough to watch headers move. Never deploy it as real authentication.
+
+Save this as `demo.yaml`:
 
 ```yaml
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: auth
+  name: demo
 data:
-  default.conf: |
-    server {
-      listen 8080;
-      location /auth {
-        # Demo only: a real auth service validates a signed token.
-        if ($http_authorization != "Bearer demo-token") { return 401; }
-        add_header X-Auth-User alice;
-        return 200;
-      }
-    }
+  server.py: |
+    # Demo only: a stand-in for your auth service and your backend.
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == "/auth":  # a real service verifies a signed token
+                ok = self.headers.get("Authorization") == "Bearer demo-token"
+                self.send_response(200 if ok else 401)
+                if ok:
+                    self.send_header("X-Auth-User", "alice")
+                self.end_headers()
+                return
+            self.send_response(200)  # backend: print every header received
+            self.end_headers()
+            self.wfile.write(str(self.headers).encode())
+
+    HTTPServer(("", 8080), Handler).serve_forever()
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -110,13 +123,13 @@ spec:
       labels: {app: auth}
     spec:
       containers:
-        - name: nginx
-          image: nginx:1.29-alpine
-          volumeMounts:
-            - {name: conf, mountPath: /etc/nginx/conf.d}
+        - name: server
+          image: python:3.15.3-alpine3.25
+          command: ["python", "/demo/server.py"]
+          volumeMounts: [{name: demo, mountPath: /demo}]
       volumes:
-        - name: conf
-          configMap: {name: auth}
+        - name: demo
+          configMap: {name: demo}
 ---
 apiVersion: v1
 kind: Service
@@ -124,32 +137,35 @@ metadata:
   name: auth
 spec:
   selector: {app: auth}
-  ports:
-    - port: 8080
+  ports: [{port: 8080}]
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: whoami
+  name: backend
 spec:
   selector:
-    matchLabels: {app: whoami}
+    matchLabels: {app: backend}
   template:
     metadata:
-      labels: {app: whoami}
+      labels: {app: backend}
     spec:
       containers:
-        - name: whoami
-          image: traefik/whoami:v1.11.0
+        - name: server
+          image: python:3.15.3-alpine3.25
+          command: ["python", "/demo/server.py"]
+          volumeMounts: [{name: demo, mountPath: /demo}]
+      volumes:
+        - name: demo
+          configMap: {name: demo}
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: whoami
+  name: backend
 spec:
-  selector: {app: whoami}
-  ports:
-    - port: 80
+  selector: {app: backend}
+  ports: [{port: 8080}]
 ```
 
 ### Step 2: add three middlewares
@@ -187,7 +203,7 @@ spec:
       - name: strip-authorization   # 2. removes it afterwards
 ```
 
-An empty string is Traefik's documented way to [remove a header](https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/headers/){:target="_blank"}{:rel="noopener nofollow"}. The backend does not receive a blank `Authorization`; it receives no such header at all. A [`chain`](https://doc.traefik.io/traefik/v3.7/reference/routing-configuration/http/middlewares/chain/){:target="_blank"}{:rel="noopener nofollow"} combines several middlewares under one name, and the order of its list matters. When we swapped the two entries, a valid token got `401`, because the header was gone before the auth service could read it.
+An empty string is Traefik's documented way to [remove a header](https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/headers/){:target="_blank"}{:rel="noopener nofollow"}. The backend does not receive a blank `Authorization`; it receives no such header at all. A [`chain`](https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/middlewares/chain/){:target="_blank"}{:rel="noopener nofollow"} combines several middlewares under one name, and the order of its list matters. When we swapped the two entries, a valid token got `401`, because the header was gone before the auth service could read it.
 
 ### Step 3: compare before and after
 
@@ -197,7 +213,7 @@ Save this as `route.yaml`. It references `forwardauth` only, which is the leakin
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: whoami
+  name: backend
 spec:
   parentRefs:
     - name: traefik-gateway
@@ -210,8 +226,8 @@ spec:
             kind: Middleware
             name: forwardauth
       backendRefs:
-        - name: whoami
-          port: 80
+        - name: backend
+          port: 8080
 ```
 
 Apply everything and wait for the two deployments:
@@ -219,7 +235,7 @@ Apply everything and wait for the two deployments:
 ```bash
 kubectl apply -f demo.yaml -f middlewares.yaml -f route.yaml
 kubectl rollout status deploy/auth
-kubectl rollout status deploy/whoami
+kubectl rollout status deploy/backend
 ```
 
 In a second terminal, open a port-forward and leave it running:
@@ -245,7 +261,7 @@ X-Auth-User: alice
 Now point the route at the chain and send the same request again:
 
 ```bash
-kubectl patch httproute whoami --type=json \
+kubectl patch httproute backend --type=json \
   -p '[{"op":"replace","path":"/spec/rules/0/filters/0/extensionRef/name","value":"auth"}]'
 sleep 3
 curl -s -H 'Authorization: Bearer demo-token' http://localhost:8000/ \
@@ -287,7 +303,7 @@ spec:
 
 ```bash
 kubectl apply -f forwardauth-drop.yaml
-kubectl patch httproute whoami --type=json \
+kubectl patch httproute backend --type=json \
   -p '[{"op":"replace","path":"/spec/rules/0/filters/0/extensionRef/name","value":"forwardauth-drop"}]'
 sleep 3
 curl -s -H 'Authorization: Bearer demo-token' http://localhost:8000/ \
@@ -296,31 +312,31 @@ curl -s -H 'Authorization: Bearer demo-token' http://localhost:8000/ \
 
 The result is the same single `X-Auth-User` line. When you are done with the demo, run `k3d cluster delete fa-demo`.
 
-Why does it work? For every listed header, Traefik [first deletes it from the request and then copies it from the auth response, if the response has it](https://github.com/traefik/traefik/blob/v3.7.18/pkg/middlewares/auth/forward.go#L337-L343){:target="_blank"}{:rel="noopener nofollow"}. The same lines are in v3.8.0. The documentation describes the option as copying headers and replacing conflicting ones; we did not find the removal of a missing header spelled out there.
+Why does it work? For every listed header, Traefik [first deletes it from the request and then copies it from the auth response, if the response has it](https://github.com/traefik/traefik/blob/v3.8.2/pkg/middlewares/auth/forward.go#L342-L348){:target="_blank"}{:rel="noopener nofollow"}. The documentation describes the option as copying headers and replacing conflicting ones; we did not find the removal of a missing header spelled out there.
 
-| | `chain` with `headers` | `Authorization` in `authResponseHeaders` |
+| Question | `chain` with a `headers` step | `Authorization` in `authResponseHeaders` |
 |---|---|---|
-| Middleware objects | three | one |
-| Intent visible in the manifest | yes, a removal step | only with a comment |
-| If the auth service returns `Authorization` | still removed | the returned value reaches the backend |
-| Behaviour we relied on | documented | read in the source and tested |
+| How many middlewares? | Three | One |
+| Can a reader see the removal? | Yes, it has its own step | Only if you comment it |
+| What if the auth service returns `Authorization`? | It is still removed | The returned value reaches the backend |
+| Where is the behaviour described? | In the Traefik documentation | In the source code; we also tested it |
 
-We prefer the chain: it says what it does, and a change in the auth service cannot switch it off. The second form is useful if your auth service is meant to *replace* the caller's token with another one.
+**Use the chain by default.** It says what it does, and a change in the auth service cannot switch it off. Use the second form when your auth service is meant to *replace* the caller's token with another one.
 
 ## Why not a Gateway API header filter?
 
 The Gateway API can remove request headers natively, with `RequestHeaderModifier` and `remove: [Authorization]`. It needs no vendor resource, so it is a natural first attempt. It can work, but where you place it decides everything. Here is what we measured, on both Traefik versions:
 
-| Route filters, in order | Valid token | Backend receives |
+| Route filters, in order | Result | Why |
 |---|---|---|
-| `forwardAuth` | 200 | token and identity |
-| remove `Authorization`, then `forwardAuth` | 401 | nothing, the request stops |
-| `forwardAuth`, then remove `Authorization` | 200 | identity only |
-| `forwardAuth`, then the `headers` middleware | 200 | identity only |
-| the `chain` | 200 | identity only |
-| `forwardAuth`, then remove `Authorization` and `X-Auth-User` | 200 | neither |
+| `forwardAuth` only | 200, token and identity | Nothing removes the token |
+| Remove `Authorization`, then `forwardAuth` | **401** | The auth service never sees the token |
+| `forwardAuth`, then remove `Authorization` | 200, identity only | Removed after the check |
+| `forwardAuth`, then the `headers` middleware | 200, identity only | Same order, Traefik resource |
+| The `chain` | 200, identity only | Same order, one reference |
+| `forwardAuth`, then remove `Authorization` and `X-Auth-User` | 200, **neither** | The identity is erased too |
 
-**Filter order follows the list.** Traefik [builds the middleware list in the order the route declares its filters](https://github.com/traefik/traefik/blob/v3.7.18/pkg/provider/kubernetes/gateway/httproute.go){:target="_blank"}{:rel="noopener nofollow"}, native filters and `ExtensionRef` alike. The Gateway API specification only says implementations *should* keep that order wherever possible, so test this on your own controller.
+**Filter order follows the list.** Traefik [builds the middleware list in the order the route declares its filters](https://github.com/traefik/traefik/blob/v3.8.2/pkg/provider/kubernetes/gateway/httproute.go){:target="_blank"}{:rel="noopener nofollow"}, native filters and `ExtensionRef` alike. The Gateway API specification only says implementations *should* keep that order wherever possible, so test this on your own controller.
 
 **Each rule gets one `RequestHeaderModifier`.** The API server refuses a second one:
 
@@ -336,7 +352,7 @@ That limit is what ruled the native filter out for us. Every Labs64.IO module ro
 
 If your route has no other header filter, a native `remove` listed *after* the `forwardAuth` reference is a valid, portable choice. A chain has one extra benefit: the removal travels with authentication, so a route that references it cannot get one without the other.
 
-A correction to our own record: our [Gateway API migration post](/blog/2025/12/14/gateway-api-traefik-migration/) and a comment in the chart say that native filters run before the `ExtensionRef` authentication call. That is true for our routes, where the native filter is listed first. It is not a general rule. On the versions we tested, the position in the list decides.
+A correction to our own record: our [Gateway API migration post](/blog/2025/12/14/gateway-api-traefik-migration/) and a comment in the chart say that native filters run before the `ExtensionRef` authentication call. That is true for our routes, where the native filter is listed first. It is not a general rule. On the version we tested, the position in the list decides.
 
 ## How the Labs64.IO chart does it
 
@@ -393,7 +409,7 @@ You can run it without a cluster. You need Git, Python 3 and Helm:
 ```bash
 git clone https://github.com/Labs64/labs64.io-helm-charts.git
 cd labs64.io-helm-charts
-python3 -m venv .venv && .venv/bin/pip install pytest pyyaml
+python3 -m venv .venv && .venv/bin/pip install pytest==9.2.0 pyyaml==6.0.4
 .venv/bin/pytest scripts/test_authgateway_strip_authorization.py -q
 ```
 
@@ -452,7 +468,7 @@ Copy the positive control. An echo service that sees no headers at all would als
 
 ### Does Traefik forwardAuth remove the Authorization header?
 
-Not by default. In our tests with Traefik v3.7.18 and v3.8.0, the backend received the header unchanged after a successful check. It is removed if you add a removal step, or if you list `Authorization` in `authResponseHeaders` and the auth service does not return it.
+Not by default. In our tests with Traefik v3.8.2, the backend received the header unchanged after a successful check. It is removed if you add a removal step, or if you list `Authorization` in `authResponseHeaders` and the auth service does not return it.
 
 ### How do I delete a request header in Traefik?
 
@@ -464,19 +480,10 @@ Yes, if `remove` is listed after the `forwardAuth` reference. Listed before it, 
 
 ### Does the order of Gateway API filters matter in Traefik?
 
-Yes. On v3.7.18 and v3.8.0, filters ran in the order listed in the route rule, including `ExtensionRef` middlewares.
-
-## Key takeaways
-
-- **Authentication is not removal.** A request that passes `forwardAuth` can still carry its token.
-- **Order is the fix.** Check first and delete second, bundled in one `chain`.
-- **One native header filter per rule.** If it already runs before authentication, it cannot also clean up afterwards.
-- **Ask the backend.** Test what it received, with a positive control.
-- **Re-test your assumptions.** Our wording about filter order was broader than what the routes had shown.
+Yes. On v3.8.2, filters ran in the order listed in the route rule, including `ExtensionRef` middlewares.
 
 ## Related reading
 
 - [Verify once at the edge: the trusted identity header contract](/blog/2026/02/25/trusted-header-contract/)
-- [Traefik middleware on Kubernetes: a complete reference with CRD examples](/blog/2026/12/28/traefik-middleware-kubernetes-reference/)
 - [Securing microservices with Keycloak and a Traefik auth proxy](/blog/2025/08/07/securing-microservices-with-keycloak-and-traefik-authproxy/)
 - [Zero Trust in the Labs64.IO platform](/platform/zero-trust/)
