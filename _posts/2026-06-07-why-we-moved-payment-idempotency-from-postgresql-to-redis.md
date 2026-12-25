@@ -15,8 +15,11 @@ tags:
   - Lua
   - API Design
   - Spring Boot
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-25
 ---
+
+{% assign follow_up = site.posts | where: "url", "/blog/2027/02/25/idempotency-key-outcome-unknown/" | first %}
+> **Update, December 2026: the takeover rule has changed.** A request that has started executing and then stays silent is **no longer** taken over by a retry, because it may already have charged the customer. The retry now gets `409 IDEMPOTENCY_OUTCOME_UNKNOWN`. Only a reservation that never started can be reclaimed, and the `PROCESSING` state is now split into `RESERVED` and `EXECUTING` ([pull request #123](https://github.com/Labs64/labs64.io-payment-gateway/pull/123){:target="_blank"}{:rel="noopener nofollow"}). The text and diagram below describe the earlier design; the script demo at the end is updated.{% if follow_up %} Details: [{{ follow_up.title }}]({{ follow_up.url }}).{% endif %}
 
 A client retry, a network blip or a load balancer timeout must never charge a customer twice. The client cannot know whether its first "pay" request reached the server before the connection dropped, so it sends it again. Whether that second request becomes a second charge is entirely up to the server.
 
@@ -131,17 +134,23 @@ Two calls, one transaction. Reusing the key with a different body returns `409` 
 | Concurrency control | row locks | atomic scripts |
 | Settings | five | two |
 
-You can also run the scripts alone against a throwaway Valkey (a Redis-compatible server); they live in `payment-gateway-be/src/main/resources/redis/idempotency/`. Run these from that folder in a clone of the repository:
+You can also run the scripts alone against a throwaway Valkey (a Redis-compatible server). They live in `payment-gateway-be/src/main/resources/redis/idempotency/`; this demo matches release 0.0.28:
 
 ```bash
-docker run -d --rm --name idem-demo valkey/valkey:8-alpine
+git clone --depth 1 --branch 0.0.28 https://github.com/Labs64/labs64.io-payment-gateway.git
+cd labs64.io-payment-gateway/payment-gateway-be/src/main/resources/redis/idempotency
+
+docker run -d --rm --name idem-demo valkey/valkey:9.1-alpine
+sleep 2
 docker cp start-or-replay.lua idem-demo:/s.lua
+docker cp begin-execution.lua idem-demo:/b.lua
 docker cp complete.lua idem-demo:/c.lua
 R() { docker exec idem-demo valkey-cli "$@"; }
 
 R --eval /s.lua demo:key , hashA token1 10800000 300000   # STARTED
 R --eval /s.lua demo:key , hashA token2 10800000 300000   # PROCESSING
 R --eval /s.lua demo:key , hashB token2 10800000 300000   # CONFLICT
+R --eval /b.lua demo:key , hashA token1                   # 1 (now executing)
 R --eval /c.lua demo:key , hashA token1 201 '{}' '{"id":"p1"}' 10800000   # COMPLETED
 R --eval /s.lua demo:key , hashA token3 10800000 300000   # COMPLETED, 201, {}, {"id":"p1"}
 docker rm -f idem-demo

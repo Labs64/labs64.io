@@ -757,3 +757,39 @@
   author: "Labs64.IO"
   publisher: "Labs64.IO"
   creditlink: https://labs64.io
+
+- id: idempotency-outcome-unknown-hero
+  source: /img/blog/idempotency-outcome-unknown-hero.png
+  title: "Idempotency outcome unknown"
+  caption: "Idempotency outcome unknown"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
+
+- id: idempotency-outcome-unknown-states
+  source: /img/blog/idempotency-outcome-unknown-states.png
+  title: "Idempotency key states"
+  caption: "Idempotency key states"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
+
+- id: idempotency-outcome-unknown-crash
+  source: /img/blog/idempotency-outcome-unknown-crash.png
+  title: "A retry after a gateway crash"
+  caption: "A retry after a gateway crash"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
+
+- id: idempotency-outcome-unknown-client
+  source: /img/blog/idempotency-outcome-unknown-client.png
+  title: "What a client does with each answer"
+  caption: "What a client does with each answer"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
