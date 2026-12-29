@@ -793,3 +793,75 @@
   author: "Labs64.IO"
   publisher: "Labs64.IO"
   creditlink: https://labs64.io
+
+- id: dependency-cooldown-hero
+  source: /img/blog/dependency-cooldown-hero.png
+  title: "Let new releases age before you install them"
+  caption: "Let new releases age before you install them"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
+
+- id: dependency-cooldown-timeline
+  source: /img/blog/dependency-cooldown-timeline.png
+  title: "What a five-day cooldown changes"
+  caption: "What a five-day cooldown changes"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
+
+- id: agent-guardrails-hero
+  source: /img/blog/agent-guardrails-hero.png
+  title: "A check the agent can edit is not a control"
+  caption: "A check the agent can edit is not a control"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
+
+- id: agent-guardrails-local-vs-server
+  source: /img/blog/agent-guardrails-local-vs-server.png
+  title: "A local hook compared with a server-side check"
+  caption: "A local hook compared with a server-side check"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
+
+- id: healthy-not-deciding-hero
+  source: /img/blog/healthy-not-deciding-hero.png
+  title: "Health check is green, nobody is deciding"
+  caption: "Health check is green, nobody is deciding"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
+
+- id: healthy-not-deciding-states
+  source: /img/blog/healthy-not-deciding-states.png
+  title: "Same probe result, different service"
+  caption: "Same probe result, different service"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
+
+- id: agent-audit-context-hero
+  source: /img/blog/agent-audit-context-hero.png
+  title: "Record what the agent saw, not only what it did"
+  caption: "Record what the agent saw, not only what it did"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
+
+- id: agent-audit-context-trace
+  source: /img/blog/agent-audit-context-trace.png
+  title: "One decision, three audit events"
+  caption: "One decision, three audit events"
+  license: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+  author: "Labs64.IO"
+  publisher: "Labs64.IO"
+  creditlink: https://labs64.io
